@@ -43,7 +43,7 @@ public class LiveFactory {
     private static final IntegerProperty arteMax = new SimpleIntegerProperty(0);
     private static final IntegerProperty arteAct = new SimpleIntegerProperty(0);
 
-    public enum CHANNEL {ARD, ZDF, ARTE}
+    public enum CHANNEL {ARD, ZDF, ARTE, AUDIO}
 
     private LiveFactory() {
     }

@@ -43,6 +43,7 @@ public class StringFilter extends P2DataSample<StringFilter> implements Comparab
     private final ObservableList<String> filterListLiveArd = FXCollections.observableArrayList();
     private final ObservableList<String> filterListLiveArdUrl = FXCollections.observableArrayList();
     private final ObservableList<String> filterListLiveArte = FXCollections.observableArrayList();
+    private final ObservableList<String> filterListLiveAudio = FXCollections.observableArrayList();
     private final ObservableList<String> filterListLiveArteUrl = FXCollections.observableArrayList();
     private final ObservableList<String> filterListLiveZdf = FXCollections.observableArrayList();
     private final ObservableList<String> filterListLiveZdfUrl = FXCollections.observableArrayList();
@@ -170,6 +171,10 @@ public class StringFilter extends P2DataSample<StringFilter> implements Comparab
 
     public ObservableList<String> getFilterListLiveArte() {
         return filterListLiveArte;
+    }
+
+    public ObservableList<String> getFilterListLiveAudio() {
+        return filterListLiveAudio;
     }
 
     public ObservableList<String> getFilterListLiveArteUrl() {

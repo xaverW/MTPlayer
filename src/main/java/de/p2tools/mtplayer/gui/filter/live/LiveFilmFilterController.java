@@ -42,8 +42,9 @@ public class LiveFilmFilterController extends FilterController {
         LiveFilterTabZdf liveFilterTabZdf = new LiveFilterTabZdf();
         LiveFilterTabArd liveFilterTabArd = new LiveFilterTabArd();
         LiveFilterTabArte liveFilterTabArte = new LiveFilterTabArte();
+        LiveFilterTabAudio liveFilterTabAudio = new LiveFilterTabAudio();
         TabPane tabPane = new TabPane();
-        tabPane.getTabs().addAll(liveFilterTabArd, liveFilterTabZdf, liveFilterTabArte);
+        tabPane.getTabs().addAll(liveFilterTabArd, liveFilterTabZdf, liveFilterTabArte, liveFilterTabAudio);
         vBoxFilter.getChildren().add(tabPane);
 
         vBoxFilter.getChildren().addAll(liveFilmFilterText);
