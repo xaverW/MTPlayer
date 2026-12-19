@@ -47,8 +47,8 @@ public class AboFilterController extends FilterController {
     private PCboString cboSearchText;
     private PCboString cboDescription;
     private final RadioButton rbAll = new RadioButton("Alle");
-    private final RadioButton rbFilm = new RadioButton("Filme");
-    private final RadioButton rbAudio = new RadioButton("Audios");
+    private final RadioButton rbFilm = new RadioButton("Nur Filme");
+    private final RadioButton rbAudio = new RadioButton("Nur Audios");
     private final Slider slider = new Slider();
     private final Label lblTimeRangeValue = new Label();
     private final CheckBox chkOld = new CheckBox("Nur markieren");

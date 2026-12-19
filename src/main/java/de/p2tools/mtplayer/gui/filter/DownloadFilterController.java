@@ -17,6 +17,7 @@
 package de.p2tools.mtplayer.gui.filter;
 
 import de.p2tools.mtplayer.controller.config.ProgConfig;
+import de.p2tools.mtplayer.controller.config.ProgConst;
 import de.p2tools.mtplayer.controller.config.ProgData;
 import de.p2tools.mtplayer.controller.data.download.DownloadConstants;
 import de.p2tools.mtplayer.controller.data.download.DownloadInfosFactory;
@@ -37,13 +38,17 @@ import javafx.util.StringConverter;
 
 public class DownloadFilterController extends FilterController {
 
-    private final ComboBox<String> cboList = new ComboBox<>(); //Downloadquelle: Filme/Audios
+    //    private final ComboBox<String> cboList = new ComboBox<>(); //Downloadquelle: Filme/Audios
     private final ComboBox<String> cboSrc = new ComboBox<>(); //Downloadquelle: Abo, manuell gestartet
     private final ComboBox<String> cboKind = new ComboBox<>(); //Download über Programm / direkter Downlaod, http
     private final P2CboCheckBoxListString mbChannel;
     private final ComboBox<String> cboAbo = new ComboBox<>();
     private final ComboBox<String> cboState = new ComboBox<>();
     private final PCboString cboThemeTitle;
+    private final RadioButton rbAll = new RadioButton("Alle");
+    private final RadioButton rbFilm = new RadioButton("Filme");
+    private final RadioButton rbAudio = new RadioButton("Audios");
+
 
     private final Spinner<Integer> spinnerAnz = new Spinner<>(1, 9, 1);
     private final Slider sliderBandwidth = new Slider();
@@ -75,23 +80,35 @@ public class DownloadFilterController extends FilterController {
     }
 
     private void initLayout() {
+        ToggleGroup tg = new ToggleGroup();
+        rbAll.setToggleGroup(tg);
+        rbFilm.setToggleGroup(tg);
+        rbAudio.setToggleGroup(tg);
+
         addCont("Sender", mbChannel, vBoxFilter);
         addCont("Thema/Titel", cboThemeTitle, vBoxFilter);
 
         addCont("Abo", cboAbo, vBoxFilter);
-        addCont("Liste", cboList, vBoxFilter);
+//        addCont("Liste", cboList, vBoxFilter);
 
-        addCont("Quelle", cboSrc, vBoxFilter);
         addCont("Downloadart", cboKind, vBoxFilter);
         addCont("Status", cboState, vBoxFilter);
 
+        vBoxFilter.getChildren().add(P2GuiTools.getDistanceV(10));
+        VBox vBoxRadio = new VBox(2);
+        Label lblRadio = new Label("Downloads für Liste");
+        HBox hBoxRadio = new HBox(P2LibConst.SPACING_HBOX);
+        hBoxRadio.getChildren().addAll(rbAll, rbFilm, rbAudio);
+        vBoxRadio.getChildren().addAll(lblRadio, hBoxRadio);
+        vBoxFilter.getChildren().add(vBoxRadio);
+
         // Sortierung
+        vBoxFilter.getChildren().add(P2GuiTools.getDistanceV(10));
         vBoxFilter.getChildren().addAll(filterControllerSort);
         filterControllerSort.visibleProperty().bind(ProgConfig.SYSTEM_SORT_DOWNLOAD_TABLE);
         filterControllerSort.managedProperty().bind(filterControllerSort.visibleProperty());
 
         final Button btnHelpFilter = P2IconFactory.getHelpButton("Filter", HelpText.GUI_DOWNLOAD_FILTER);
-        final Button btnClear = P2ButtonClearFilterFactory.getPButtonClearFilter();
 
         vBoxFilter.getChildren().addAll(P2GuiTools.getDistanceV(20));
         HBox hBox = new HBox(P2LibConst.SPACING_HBOX);
@@ -121,10 +138,10 @@ public class DownloadFilterController extends FilterController {
     private void initFilter() {
         btnClear.setOnAction(a -> clearFilter());
 
-        cboList.getItems().addAll(DownloadConstants.ALL,
-                DownloadConstants.SRC_COMBO_FILM,
-                DownloadConstants.SRC_COMBO_AUDIO);
-        cboList.valueProperty().bindBidirectional(ProgConfig.FILTER_DOWNLOAD_LIST);
+//        cboList.getItems().addAll(DownloadConstants.ALL,
+//                DownloadConstants.SRC_COMBO_FILM,
+//                DownloadConstants.SRC_COMBO_AUDIO);
+//        cboList.valueProperty().bindBidirectional(ProgConfig.FILTER_DOWNLOAD_LIST);
 
         cboSrc.getItems().addAll(DownloadConstants.ALL,
                 DownloadConstants.SRC_COMBO_DOWNLOAD,
@@ -206,6 +223,28 @@ public class DownloadFilterController extends FilterController {
 
         cboAbo.setItems(ThemeListFactory.allAboNamesList);
         cboAbo.valueProperty().bindBidirectional(ProgConfig.FILTER_DOWNLOAD_ABO);
+
+        rbAll.selectedProperty().addListener((u, o, n) -> {
+            if (rbAll.isSelected())
+                ProgConfig.FILTER_DOWNLOAD_LIST.set(ProgConst.LIST_FILM_AUDIO);
+        });
+        rbFilm.selectedProperty().addListener((u, o, n) -> {
+            if (rbFilm.isSelected())
+                ProgConfig.FILTER_DOWNLOAD_LIST.set(ProgConst.LIST_FILM);
+        });
+        rbAudio.selectedProperty().addListener((u, o, n) -> {
+            if (rbAudio.isSelected())
+                ProgConfig.FILTER_DOWNLOAD_LIST.set(ProgConst.LIST_AUDIO);
+        });
+        ProgConfig.FILTER_DOWNLOAD_LIST.addListener((u, o, n) -> {
+            rbAll.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_FILM_AUDIO);
+            rbFilm.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_FILM);
+            rbAudio.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_AUDIO);
+        });
+
+        rbAll.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_FILM_AUDIO);
+        rbFilm.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_FILM);
+        rbAudio.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_AUDIO);
     }
 
     private void initNumberDownloads() {
@@ -219,9 +258,9 @@ public class DownloadFilterController extends FilterController {
     }
 
     private void clearFilter() {
-        if (cboList.getSelectionModel() != null) {
-            cboList.getSelectionModel().selectFirst();
-        }
+//        if (cboList.getSelectionModel() != null) {
+//            cboList.getSelectionModel().selectFirst();
+//        }
         if (cboSrc.getSelectionModel() != null) {
             cboSrc.getSelectionModel().selectFirst();
         }
@@ -239,5 +278,6 @@ public class DownloadFilterController extends FilterController {
         if (cboThemeTitle.getSelectionModel() != null) {
             cboThemeTitle.getSelectionModel().selectFirst();
         }
+        ProgConfig.FILTER_DOWNLOAD_LIST.set(ProgConst.LIST_FILM_AUDIO);
     }
 }

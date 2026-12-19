@@ -19,6 +19,7 @@ package de.p2tools.mtplayer.gui;
 import de.p2tools.mtplayer.MTPlayerController;
 import de.p2tools.mtplayer.controller.config.PEvents;
 import de.p2tools.mtplayer.controller.config.ProgConfig;
+import de.p2tools.mtplayer.controller.config.ProgConst;
 import de.p2tools.mtplayer.controller.config.ProgData;
 import de.p2tools.mtplayer.controller.data.download.DownloadConstants;
 import de.p2tools.mtplayer.controller.data.download.DownloadData;
@@ -446,7 +447,7 @@ public class DownloadGuiController extends AnchorPane {
     private void setFilter() {
         Platform.runLater(() -> {
             Predicate<DownloadData> predicate = downloadData -> true;
-            final String list = ProgConfig.FILTER_DOWNLOAD_LIST.getValueSafe();
+            final int list = ProgConfig.FILTER_DOWNLOAD_LIST.get();
             final String sender = ProgConfig.FILTER_DOWNLOAD_CHANNEL.getValueSafe();
             final String abo = ProgConfig.FILTER_DOWNLOAD_ABO.getValueSafe();
             final String source = ProgConfig.FILTER_DOWNLOAD_SOURCE.getValueSafe();
@@ -456,10 +457,10 @@ public class DownloadGuiController extends AnchorPane {
 
             predicate = predicate.and(download -> !download.isPlacedBack());
 
-            if (!list.isEmpty()) {
+            if (list != ProgConst.LIST_FILM_AUDIO) {
                 predicate = predicate.and(downloadData ->
-                        list.equals(DownloadConstants.SRC_COMBO_FILM) && !downloadData.isAudio() ||
-                                list.equals(DownloadConstants.SRC_COMBO_AUDIO) && downloadData.isAudio());
+                        list == ProgConst.LIST_FILM && !downloadData.isAudio() ||
+                                list == ProgConst.LIST_AUDIO && downloadData.isAudio());
             }
 
             if (!sender.isEmpty()) {

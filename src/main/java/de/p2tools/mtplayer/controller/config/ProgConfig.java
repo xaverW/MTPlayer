@@ -468,7 +468,7 @@ public class ProgConfig extends P2DataProgConfig {
     public static BooleanProperty FILTER_ABO_ONLY_MARK = addBoolProp("filter-abo-only-mark", false);
 
     // Filter Download
-    public static StringProperty FILTER_DOWNLOAD_LIST = addStrProp("filter-download-list");
+    public static IntegerProperty FILTER_DOWNLOAD_LIST = addIntProp("filter-download-list");
     public static StringProperty FILTER_DOWNLOAD_CHANNEL = addStrProp("filter-download-channel");
     public static StringProperty FILTER_DOWNLOAD_SOURCE = addStrProp("filter-download-source");
     public static StringProperty FILTER_DOWNLOAD_TYPE = addStrProp("filter-download-type");
