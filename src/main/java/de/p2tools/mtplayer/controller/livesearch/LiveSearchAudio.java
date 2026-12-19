@@ -22,8 +22,8 @@ public class LiveSearchAudio {
 
     public void loadUrl(AudioDto audioDto) {
         LiveFactory.setProgressWait(LiveFactory.CHANNEL.AUDIO);
-        audioDto.setSearchPodUrl(ProgConfig.LIVE_FILM_GUI_SEARCH_URL_AUDIO.get().trim());
         audioDto.init();
+        audioDto.setSearchPodUrl(ProgConfig.LIVE_FILM_GUI_SEARCH_URL_AUDIO.get().trim());
         SearchAudio.searchEpisode(audioDto);
         addFilm(audioDto);
     }

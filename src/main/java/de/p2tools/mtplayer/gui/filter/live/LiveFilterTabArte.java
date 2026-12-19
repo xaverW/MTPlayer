@@ -30,7 +30,6 @@ public class LiveFilterTabArte extends Tab {
         this.setClosable(false);
         this.setContent(vBoxTab);
 
-        ProgConfig.LIVE_FILM_GUI_SEARCH_ARTE.addListener((u, o, n) -> arteDto.init()); // damit "weiter" nicht mehr geht
         addTabArte();
         addProgress();
     }

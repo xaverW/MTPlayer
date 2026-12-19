@@ -30,8 +30,6 @@ public class LiveFilterTabAudio extends Tab {
         this.setClosable(false);
         this.setContent(vBoxTab);
 
-        ProgConfig.LIVE_FILM_GUI_SEARCH_AUDIO.addListener((u, o, n) ->
-                audioDto.init()); // damit "weiter" nicht mehr geht
         addTabAudio();
         addProgress();
     }
@@ -70,7 +68,7 @@ public class LiveFilterTabAudio extends Tab {
                 .or(LiveFactory.getProgressProperty(LiveFactory.CHANNEL.AUDIO).isNotEqualTo(LiveFactory.PROGRESS_NULL)));
 
         final PCboString cboSearchUrl;
-        cboSearchUrl = new PCboString(progData.stringFilterLists.getFilterListLiveAudio(),
+        cboSearchUrl = new PCboString(progData.stringFilterLists.getFilterListLiveAudioUrl(),
                 ProgConfig.LIVE_FILM_GUI_SEARCH_URL_AUDIO);
         vBox = new VBox(2);
         hBox = new HBox();

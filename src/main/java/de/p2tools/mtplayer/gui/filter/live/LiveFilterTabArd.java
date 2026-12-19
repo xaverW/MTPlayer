@@ -29,7 +29,6 @@ public class LiveFilterTabArd extends Tab {
         this.progData = ProgData.getInstance();
         setClosable(false);
 
-        ProgConfig.LIVE_FILM_GUI_SEARCH_ARD.addListener((u, o, n) -> ardDto.init()); // damit "weiter" nicht mehr geht
         addTabArd();
         addProgress();
     }

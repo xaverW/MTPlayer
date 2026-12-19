@@ -79,6 +79,7 @@ public class LiveFilmFilterText extends VBox {
         final Button btnHelp = P2IconFactory.getHelpButton(progData.primaryStage, "Live-Suche",
                 HelpText.LIVE_SEARCH);
         Button btnClear = P2ButtonClearFilterFactory.getPButtonClear();
+        btnClear.setOnAction(a -> progData.liveFilmFilterWorker.clearFilter());
 
         this.getChildren().add(P2GuiTools.getDistanceV(20));
         HBox hBox = new HBox(P2LibConst.SPACING_HBOX);

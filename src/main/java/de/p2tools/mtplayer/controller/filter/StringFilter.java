@@ -42,11 +42,16 @@ public class StringFilter extends P2DataSample<StringFilter> implements Comparab
     // Live-Filter
     private final ObservableList<String> filterListLiveArd = FXCollections.observableArrayList();
     private final ObservableList<String> filterListLiveArdUrl = FXCollections.observableArrayList();
+
     private final ObservableList<String> filterListLiveArte = FXCollections.observableArrayList();
-    private final ObservableList<String> filterListLiveAudio = FXCollections.observableArrayList();
     private final ObservableList<String> filterListLiveArteUrl = FXCollections.observableArrayList();
+
+    private final ObservableList<String> filterListLiveAudio = FXCollections.observableArrayList();
+    private final ObservableList<String> filterListLiveAudioUrl = FXCollections.observableArrayList();
+
     private final ObservableList<String> filterListLiveZdf = FXCollections.observableArrayList();
     private final ObservableList<String> filterListLiveZdfUrl = FXCollections.observableArrayList();
+
     private final ObservableList<String> filterListLiveThema = FXCollections.observableArrayList();
     private final ObservableList<String> filterListLiveTitel = FXCollections.observableArrayList();
 
@@ -86,6 +91,11 @@ public class StringFilter extends P2DataSample<StringFilter> implements Comparab
         list.add(new ConfigStringList("filterListArdUrl", filterListLiveArdUrl));
         list.add(new ConfigStringList("filterListZdfLive", filterListLiveZdf));
         list.add(new ConfigStringList("filterListZdfUrl", filterListLiveZdfUrl));
+        list.add(new ConfigStringList("filterListLiveArte", filterListLiveArte));
+        list.add(new ConfigStringList("filterListLiveArteUrl", filterListLiveArteUrl));
+        list.add(new ConfigStringList("filterListLiveAudio", filterListLiveAudio));
+        list.add(new ConfigStringList("filterListLiveAudioUrl", filterListLiveAudioUrl));
+
         list.add(new ConfigStringList("filterListLiveThema", filterListLiveThema));
         list.add(new ConfigStringList("filterListLiveTitel", filterListLiveTitel));
         return list.toArray(new Config[]{});
@@ -173,12 +183,16 @@ public class StringFilter extends P2DataSample<StringFilter> implements Comparab
         return filterListLiveArte;
     }
 
+    public ObservableList<String> getFilterListLiveArteUrl() {
+        return filterListLiveArteUrl;
+    }
+
     public ObservableList<String> getFilterListLiveAudio() {
         return filterListLiveAudio;
     }
 
-    public ObservableList<String> getFilterListLiveArteUrl() {
-        return filterListLiveArteUrl;
+    public ObservableList<String> getFilterListLiveAudioUrl() {
+        return filterListLiveAudioUrl;
     }
 
     public ObservableList<String> getFilterListLiveZdf() {
