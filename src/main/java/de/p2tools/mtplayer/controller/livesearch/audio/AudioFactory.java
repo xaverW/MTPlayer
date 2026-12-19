@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import de.p2tools.mtplayer.controller.data.film.FilmDataMTP;
 import de.p2tools.p2lib.mediathek.audiodata.AudioData;
 import de.p2tools.p2lib.mediathek.audiodata.AudioDataXml;
+import de.p2tools.p2lib.mediathek.download.DownloadFactory;
 import de.p2tools.p2lib.mediathek.filmdata.FilmDataXml;
 
 public class AudioFactory {
@@ -39,12 +40,12 @@ public class AudioFactory {
                 case AudioDataXml.AUDIO_CHANNEL:
                     filmData.arr[FilmDataXml.FILM_CHANNEL] = audioData.getChannel();
                     break;
-                case AudioDataXml.AUDIO_GENRE:
-                    filmData.arr[FilmDataXml.FILM_THEME] = audioData.getGenre();
-                    break;
-//                case AudioDataXml.AUDIO_THEME:
-//                    filmData.arr[FilmDataXml.FILM_THEME] = audioData.getTheme();
+//                case AudioDataXml.AUDIO_GENRE:
+//                    filmData.arr[FilmDataXml.FILM_THEME] = audioData.getGenre();
 //                    break;
+                case AudioDataXml.AUDIO_THEME:
+                    filmData.arr[FilmDataXml.FILM_THEME] = audioData.getTheme();
+                    break;
                 case AudioDataXml.AUDIO_TITLE:
                     filmData.arr[FilmDataXml.FILM_TITLE] = audioData.getTitle();
                     break;
@@ -82,4 +83,12 @@ public class AudioFactory {
         }
         return filmData;
     }
+
+    public static void setUrlSize(AudioData audioData) {
+        if (audioData.arr[AudioDataXml.AUDIO_SIZE_MB].trim().isEmpty()) {
+            audioData.arr[AudioDataXml.AUDIO_SIZE_MB] =
+                    DownloadFactory.getContentLengthMB(audioData.arr[AudioDataXml.AUDIO_URL]);
+        }
+    }
 }
+

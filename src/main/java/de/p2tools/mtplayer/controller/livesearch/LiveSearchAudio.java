@@ -16,16 +16,7 @@ public class LiveSearchAudio {
         LiveFactory.setProgressWait(LiveFactory.CHANNEL.AUDIO);
         audioDto.init();
         audioDto.setSearchString(ProgConfig.LIVE_FILM_GUI_SEARCH_AUDIO.getValue());
-
         SearchAudio.searchAudio(audioDto);
-
-//        for (int i = 0; i < audioDto.getSiteDtos().size(); ++i) {
-//            if (audioDto.isStop()) {
-//                break;
-//            }
-//
-//            LiveFactory.setProgress(LiveFactory.CHANNEL.AUDIO, i + 1, audioDto.getSiteDtos().size());
-//        }
         addFilm(audioDto);
     }
 
@@ -34,7 +25,6 @@ public class LiveSearchAudio {
         String url = ProgConfig.LIVE_FILM_GUI_SEARCH_URL_AUDIO.get().trim();
         P2Log.sysLog("Filme suchen: " + url);
         audioDto.init();
-
         SearchAudio.searchEpisode(audioDto);
         addFilm(audioDto);
     }

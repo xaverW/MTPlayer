@@ -36,12 +36,15 @@ public class LiveFactory {
     private static final DoubleProperty progressPropertyARD = new SimpleDoubleProperty(PROGRESS_NULL);
     private static final DoubleProperty progressPropertyARTE = new SimpleDoubleProperty(PROGRESS_NULL);
     private static final DoubleProperty progressPropertyZDF = new SimpleDoubleProperty(PROGRESS_NULL);
+    private static final DoubleProperty progressPropertyAUDIO = new SimpleDoubleProperty(PROGRESS_NULL);
     private static final IntegerProperty ardMax = new SimpleIntegerProperty(0);
     private static final IntegerProperty ardAct = new SimpleIntegerProperty(0);
     private static final IntegerProperty zdfMax = new SimpleIntegerProperty(0);
     private static final IntegerProperty zdfAct = new SimpleIntegerProperty(0);
     private static final IntegerProperty arteMax = new SimpleIntegerProperty(0);
     private static final IntegerProperty arteAct = new SimpleIntegerProperty(0);
+    private static final IntegerProperty audioMax = new SimpleIntegerProperty(0);
+    private static final IntegerProperty audioAct = new SimpleIntegerProperty(0);
 
     public enum CHANNEL {ARD, ZDF, ARTE, AUDIO}
 
@@ -132,6 +135,11 @@ public class LiveFactory {
                 zdfAct.set((int) count);
                 progressPropertyZDF.setValue(progress);
             });
+            case AUDIO -> Platform.runLater(() -> {
+                audioMax.set(max);
+                audioAct.set((int) count);
+                progressPropertyAUDIO.setValue(progress);
+            });
         }
         P2Log.debugLog("Filme suchen: " + progress);
     }
@@ -153,6 +161,11 @@ public class LiveFactory {
                 zdfAct.set(0);
                 progressPropertyZDF.setValue(PROGRESS_WAIT);
             });
+            case AUDIO -> Platform.runLater(() -> {
+                audioMax.set(0);
+                audioAct.set(0);
+                progressPropertyAUDIO.setValue(PROGRESS_WAIT);
+            });
         }
     }
 
@@ -161,6 +174,7 @@ public class LiveFactory {
             case ARD -> Platform.runLater(() -> LiveFactory.progressPropertyARD.setValue(PROGRESS_NULL));
             case ARTE -> Platform.runLater(() -> LiveFactory.progressPropertyARTE.setValue(PROGRESS_NULL));
             case ZDF -> Platform.runLater(() -> LiveFactory.progressPropertyZDF.setValue(PROGRESS_NULL));
+            case AUDIO -> Platform.runLater(() -> LiveFactory.progressPropertyAUDIO.setValue(PROGRESS_NULL));
         }
     }
 
@@ -171,6 +185,9 @@ public class LiveFactory {
             }
             case ZDF -> {
                 return progressPropertyZDF;
+            }
+            case AUDIO -> {
+                return progressPropertyAUDIO;
             }
             default -> {
                 return progressPropertyARD;
@@ -186,6 +203,9 @@ public class LiveFactory {
             case ZDF -> {
                 return zdfMax;
             }
+            case AUDIO -> {
+                return audioMax;
+            }
             default -> {
                 return ardMax;
             }
@@ -199,6 +219,9 @@ public class LiveFactory {
             }
             case ZDF -> {
                 return zdfAct;
+            }
+            case AUDIO -> {
+                return audioAct;
             }
             default -> {
                 return ardAct;
