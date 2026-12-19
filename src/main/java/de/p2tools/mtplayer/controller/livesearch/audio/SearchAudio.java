@@ -2,8 +2,7 @@ package de.p2tools.mtplayer.controller.livesearch.audio;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import de.p2tools.mtplayer.controller.config.ProgConfig;
-import de.p2tools.mtplayer.controller.config.ProgData;
+import de.p2tools.mtplayer.controller.config.ProgConst;
 import de.p2tools.mtplayer.controller.data.film.FilmDataMTP;
 import de.p2tools.mtplayer.controller.livesearch.tools.LiveFactory;
 import de.p2tools.p2lib.mediathek.audiodata.AudioData;
@@ -25,38 +24,43 @@ import java.util.Iterator;
 
 public class SearchAudio {
     private static final String USER_AGENT_DEFAULT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0";
-    private final static int MAX_PODS_PER_CHANNEL = 200;
 
     private SearchAudio() {
     }
 
-    public static boolean searchAudio(AudioDto audioDto) {
-        // https://www.ardsounds.de/_next/data/eiKCZWRSdnlxlTM3nibB4/suche/werbung.json?searchString=werbung
-        String url = "https://www.ardsounds.de/_next/data/eiKCZWRSdnlxlTM3nibB4/suche/werbung.json?searchString=" +
-                audioDto.getSearchString();
-        return search(audioDto, url, audioDto.getSearchString());
+    public static void searchAudio(AudioDto audioDto) {
+        search(audioDto);
     }
 
     public static void searchEpisode(AudioDto audioDto) {
+        searchEpisode(audioDto, "");
+    }
+
+    public static void searchEpisode(AudioDto audioDto, String pageUrl) {
         // pageUrl: https://www.ardsounds.de/episode/urn:ard:episode:3244a5fed39e330d/
+        // urn:ard:episode:22a53f058bff23f5
         // api: https://api.ardaudiothek.de/graphql?query=query%20MediaCollectionEpisodesQuery(%24id%3AID!)%7Bitem(id%3A%24id)%7BmediaCollection(v%3AV6A)%7D%7D&variables=%7B%22id%22%3A%22urn%3Aard%3Aepisode%3A3244a5fed39e330d%22%7D
 
         AudioData audioData = new AudioData();
-        String pageUrl = ProgConfig.LIVE_FILM_GUI_SEARCH_URL_AUDIO.getValueSafe();
+        if (pageUrl.isEmpty()) {
+            pageUrl = audioDto.getSearchPodUrl();
+        }
         if (!pageUrl.contains("episode/")) {
             return;
         }
 
-        String id = pageUrl.substring(pageUrl.lastIndexOf("urn:"));
+        int idx = pageUrl.lastIndexOf("episode/") + "episode/".length();
+        String id = pageUrl.substring(idx);
         if (id.endsWith("/")) {
             id = id.substring(0, id.length() - 1);
         }
         if (id.startsWith("/")) {
             id = id.substring(1);
         }
-        String url = "https://api.ardaudiothek.de/graphql?query=" +
-                "query%20MediaCollectionEpisodesQuery(%24id%3AID!)%7Bitem(id%3A%24id)%7BmediaCollection" +
-                "(v%3AV6A)%7D%7D&variables=%7B%22id%22%3A%22" +
+        id = id.replace(":", "%3A");
+
+        String url = "https://api.ardaudiothek.de/graphql?query=query%20MediaCollectionEpisodesQuery(%24id%3AID!)%7B" +
+                "item(id%3A%24id)%7BmediaCollection(v%3AV6A)%7D%7D&variables=%7B%22id%22%3A%22" +
                 id +
                 "%22%7D";
 
@@ -75,7 +79,7 @@ public class SearchAudio {
 
 
                 audioData.arr[AudioDataXml.AUDIO_WEBSITE] = pageUrl;
-                audioData.arr[AudioDataXml.AUDIO_PODCAST] = Boolean.TRUE.toString();
+                audioData.arr[AudioDataXml.AUDIO_PODCAST] = Boolean.FALSE.toString();
 
                 JsonNode node;
                 node = AudioFactory.getValue(jsonNode,
@@ -145,7 +149,12 @@ public class SearchAudio {
                             if (mp3 != null && mp3.elements().hasNext()) {
                                 node = AudioFactory.getValue(mp3.elements().next(), new String[]{"url"});
                                 if (node != null) {
-                                    audioData.arr[AudioDataXml.AUDIO_URL] = "https:" + node.asText();
+                                    String mp3Url = node.asText();
+                                    if (!mp3Url.startsWith("https:")) {
+                                        audioData.arr[AudioDataXml.AUDIO_URL] = "https:" + mp3Url;
+                                    } else {
+                                        audioData.arr[AudioDataXml.AUDIO_URL] = mp3Url;
+                                    }
                                 }
                             }
                         }
@@ -165,9 +174,12 @@ public class SearchAudio {
         }
     }
 
-    private static boolean search(AudioDto audioDto, String url, String search) {
-        boolean ret = true;
+    private static void search(AudioDto audioDto) {
+        // https://www.ardsounds.de/_next/data/eiKCZWRSdnlxlTM3nibB4/suche/werbung.json?searchString=werbung
+        String url = "https://www.ardsounds.de/_next/data/eiKCZWRSdnlxlTM3nibB4/suche/werbung.json?searchString=" +
+                audioDto.getSearchString();
         int sum = 0;
+
         final Request.Builder builder = new Request.Builder().url(url);
         builder.addHeader("User-Agent", "");
 
@@ -187,17 +199,19 @@ public class SearchAudio {
                 if (sumNode != null) {
                     sum = sumNode.asInt();
                 }
-                LiveFactory.setProgress(LiveFactory.CHANNEL.AUDIO, 0, Math.min(sum, MAX_PODS_PER_CHANNEL));
+                sum = Math.min(sum, ProgConst.MAX_PODS_PER_CHANNEL);
+                LiveFactory.setProgress(LiveFactory.CHANNEL.AUDIO, 0, sum);
 
                 JsonNode itemNode = AudioFactory.getValue(jsonNode,
                         new String[]{"pageProps", "initialData", "data", "search", "items", "nodes"});
                 if (itemNode != null) {
                     Iterator<JsonNode> children = itemNode.elements();
                     while (children.hasNext()) {
-                        getPod(audioDto, children.next());
-                        if (ProgData.debug) {
-//                            return true;
+                        if (audioDto.isStop()) {
+                            break;
                         }
+//                        getPod(audioDto, children.next());
+                        getPage(audioDto, children.next());
                     }
                 }
 
@@ -205,21 +219,19 @@ public class SearchAudio {
                 // und noch weitere laden
                 int offset = 0;
                 while ((offset = offset + 12) < sum) {
-                    if (offset > MAX_PODS_PER_CHANNEL) {
-//                        break;
+                    if (audioDto.isStop()) {
+                        break;
                     }
                     String strOffset = offset + ""; // die sind vorher!!
-                    readNextPods(audioDto, strOffset, search);
+                    readNextPods(audioDto, strOffset);
                 }
             }
         } catch (final Exception ex) {
             P2Log.errorLog(979858978, ex, "Url: " + url);
-            ret = false;
         }
-        return ret;
     }
 
-    private static void readNextPods(AudioDto audioDto, String offset, String search) {
+    private static void readNextPods(AudioDto audioDto, String offset) {
         String url = "https://api.ardaudiothek.de/graphql?query=query%20SearchQuery" +
                 "(%24query%3AString%2C%24offset%3AInt%2C%24limit%3AInt%2C%24type%3ASearchType%20%3D%20All)" +
                 "%7Bsearch(query%3A%24query%2Coffset%3A%24offset%2Climit%3A%24limit%2Ctype%3A%24type)" +
@@ -229,7 +241,7 @@ public class SearchAudio {
                 "id%20coreId%20title%20path%20publicationService%7Bid%20coreId%20" +
                 "title%20path%20organizationName%7D%7D%7D%7D%7D%7D&variables=%7B%22" +
                 "query%22%3A%22" +
-                search +
+                audioDto.getSearchString() +
                 "%22%2C%22offset%22%3A" +
                 offset +
                 "%2C%22limit%22%3A12%7D";
@@ -255,10 +267,11 @@ public class SearchAudio {
                 if (itemNode != null) {
                     Iterator<JsonNode> children = itemNode.elements();
                     while (children.hasNext()) {
-                        getPod(audioDto, children.next());
-                        if (ProgData.debug) {
+                        if (audioDto.isStop()) {
                             break;
                         }
+//                        getPod(audioDto, children.next());
+                        getPage(audioDto, children.next());
                     }
                 }
             }
@@ -267,122 +280,126 @@ public class SearchAudio {
         }
     }
 
-    public static boolean getPod(AudioDto audioDto, JsonNode jsonNode) {
-        LiveFactory.setProgress(LiveFactory.CHANNEL.AUDIO, 0, audioDto.getFilmList().size());
+    private static void getPage(AudioDto audioDto, JsonNode jsonNode) {
+        LiveFactory.setProgress(LiveFactory.CHANNEL.AUDIO, audioDto.getFilmList().size());
 
-        String strMp3Url = "";
-        Iterator<JsonNode> urls = jsonNode.get("audios").elements();
-        if (urls != null && urls.hasNext()) {
-            JsonNode urlNode = urls.next();
-            if (urlNode != null) {
-                JsonNode uNode = AudioFactory.getValue(urlNode, new String[]{"url"});
-                if (uNode != null) {
-                    strMp3Url = uNode.asText();
-                }
-            }
+        String strAssetId = "";
+        JsonNode urlNode = AudioFactory.getValue(jsonNode, new String[]{"assetId"});
+        if (urlNode != null) {
+            strAssetId = urlNode.asText();
         }
-
-        if (strMp3Url.isEmpty()) {
-            JsonNode urlNode = AudioFactory.getValue(jsonNode, new String[]{"audios", "url"});
-            if (urlNode != null) {
-                strMp3Url = urlNode.asText();
-            }
+        // https://www.ardsounds.de/episode/urn:ard:episode:3244a5fed39e330d/
+        if (!strAssetId.isEmpty()) {
+            strAssetId = "https://www.ardsounds.de/episode/" + strAssetId;
+            searchEpisode(audioDto, strAssetId);
         }
-
-        if (strMp3Url.isEmpty()) {
-            return false;
-        }
-
-        if (strMp3Url.contains("?")) {
-            strMp3Url = strMp3Url.substring(0, strMp3Url.indexOf("?"));
-        }
-        String mp3Url = strMp3Url;
-
-
-        String strTitle = "";
-        JsonNode titleNode = AudioFactory.getValue(jsonNode, new String[]{"title"});
-        if (titleNode != null) {
-            strTitle = titleNode.asText().trim();
-        }
-
-        String strDescription = "";
-        JsonNode descriptionNode = AudioFactory.getValue(jsonNode, new String[]{"summary"});
-        if (descriptionNode != null) {
-            strTitle = descriptionNode.asText().trim();
-            if (!strTitle.isEmpty()) {
-                strDescription = strTitle;
-            }
-        }
-
-        String strDuration = "";
-        JsonNode durationNode = AudioFactory.getValue(jsonNode, new String[]{"duration"});
-        if (durationNode != null) {
-            strTitle = durationNode.asText().trim();
-            if (!strTitle.isEmpty()) {
-                strDuration = strTitle;
-            }
-        }
-
-        String strDate = "";
-        JsonNode dateNode = AudioFactory.getValue(jsonNode, new String[]{"publishDate"});
-        if (dateNode != null) {
-            strTitle = dateNode.asText().trim();
-            if (!strTitle.isEmpty()) {
-                strDate = strTitle;
-            }
-        }
-
-        String strWebsite = "";
-        JsonNode episodenUrl = AudioFactory.getValue(jsonNode, new String[]{"assetId"});
-        if (episodenUrl != null) {
-            String epiUrl = episodenUrl.asText().trim();
-            if (!epiUrl.isEmpty()) {
-                // Serien-Url
-                // https://www.ardsounds.de/episode/urn:ard:episode:3244a5fed39e330d/
-                // https://www.ardsounds.de/episode/
-                strWebsite = "https://www.ardsounds.de/episode/" + epiUrl;
-            }
-        }
-
-        String strTheme = "";
-        JsonNode themeNode = AudioFactory.getValue(jsonNode, new String[]{"programSet", "title"});
-        if (themeNode != null) {
-            strTheme = themeNode.asText().trim();
-        }
-
-        String strChannel = "";
-        JsonNode channelNode = AudioFactory.getValue(jsonNode,
-                new String[]{"programSet", "publicationService", "title"});
-        if (channelNode != null) {
-            strChannel = channelNode.asText().trim();
-        }
-
-        strMp3Url = strMp3Url.trim();
-        if (!strMp3Url.isEmpty()) {
-            AudioData audioData = new AudioData();
-            audioData.arr[AudioDataXml.AUDIO_CHANNEL] = strChannel.trim().isEmpty() ? "ARD" : strChannel.trim();
-            // Filmliste verwendet genre als theme
-            audioData.arr[AudioDataXml.AUDIO_GENRE] = strTheme.trim();
-            audioData.arr[AudioDataXml.AUDIO_THEME] = strTheme.trim();
-
-            audioData.arr[AudioDataXml.AUDIO_DATE] = strDate.trim();
-            audioData.arr[AudioDataXml.AUDIO_TITLE] = strTitle.trim();
-
-            audioData.arr[AudioDataXml.AUDIO_WEBSITE] = strWebsite.trim();
-            audioData.arr[AudioDataXml.AUDIO_DESCRIPTION] = strDescription.trim();
-            audioData.arr[AudioDataXml.AUDIO_DURATION] = strDuration.trim();
-            getDate(strDate, audioData);
-
-            audioData.arr[AudioDataXml.AUDIO_URL] = strMp3Url;
-            audioData.arr[AudioDataXml.AUDIO_PODCAST] = Boolean.FALSE.toString();
-
-            FilmDataMTP filmData = AudioFactory.getFilmData(audioData);
-            audioDto.getFilmList().add(filmData);
-            return true;
-        }
-
-        return false;
     }
+
+//    private static boolean getPod(AudioDto audioDto, JsonNode jsonNode) {
+//        LiveFactory.setProgress(LiveFactory.CHANNEL.AUDIO, audioDto.getFilmList().size());
+//
+//        String strMp3Url = "";
+//        Iterator<JsonNode> urls = jsonNode.get("audios").elements();
+//        if (urls != null && urls.hasNext()) {
+//            JsonNode urlNode = urls.next();
+//            if (urlNode != null) {
+//                JsonNode uNode = AudioFactory.getValue(urlNode, new String[]{"url"});
+//                if (uNode != null) {
+//                    strMp3Url = uNode.asText();
+//                }
+//            }
+//        }
+//        if (strMp3Url.isEmpty()) {
+//            JsonNode urlNode = AudioFactory.getValue(jsonNode, new String[]{"audios", "url"});
+//            if (urlNode != null) {
+//                strMp3Url = urlNode.asText();
+//            }
+//        }
+//        if (strMp3Url.isEmpty()) {
+//            return false;
+//        }
+//        if (strMp3Url.contains("?")) {
+//            strMp3Url = strMp3Url.substring(0, strMp3Url.indexOf("?"));
+//        }
+//
+//        String strChannel = "";
+//        JsonNode channelNode = AudioFactory.getValue(jsonNode,
+//                new String[]{"programSet", "publicationService", "title"});
+//        if (channelNode != null) {
+//            strChannel = channelNode.asText().trim();
+//        }
+//
+//        String strTheme = "";
+//        JsonNode themeNode = AudioFactory.getValue(jsonNode, new String[]{"programSet", "title"});
+//        if (themeNode != null) {
+//            strTheme = themeNode.asText().trim();
+//        }
+//
+//        String strTitle = "";
+//        JsonNode titleNode = AudioFactory.getValue(jsonNode, new String[]{"title"});
+//        if (titleNode != null) {
+//            strTitle = titleNode.asText().trim();
+//        }
+//
+//        String strDescription = "";
+//        JsonNode descriptionNode = AudioFactory.getValue(jsonNode, new String[]{"summary"});
+//        if (descriptionNode != null) {
+//            strTitle = descriptionNode.asText().trim();
+//            if (!strTitle.isEmpty()) {
+//                strDescription = strTitle;
+//            }
+//        }
+//
+//        String strDuration = "";
+//        JsonNode durationNode = AudioFactory.getValue(jsonNode, new String[]{"duration"});
+//        if (durationNode != null) {
+//            strDuration = durationNode.asText().trim();
+//        }
+//
+//        String strDate = "";
+//        JsonNode dateNode = AudioFactory.getValue(jsonNode, new String[]{"publishDate"});
+//        if (dateNode != null) {
+//            strDate = dateNode.asText().trim();
+//        }
+//
+//        String strWebsite = "";
+//        JsonNode episodenUrl = AudioFactory.getValue(jsonNode, new String[]{"assetId"});
+//        if (episodenUrl != null) {
+//            String epiUrl = episodenUrl.asText().trim();
+//            if (!epiUrl.isEmpty()) {
+//                // Serien-Url
+//                // https://www.ardsounds.de/episode/urn:ard:episode:3244a5fed39e330d/
+//                // https://www.ardsounds.de/episode/
+//                strWebsite = "https://www.ardsounds.de/episode/" + epiUrl;
+//            }
+//        }
+//
+//        strMp3Url = strMp3Url.trim();
+//        if (!strMp3Url.isEmpty()) {
+//            AudioData audioData = new AudioData();
+//            audioData.arr[AudioDataXml.AUDIO_CHANNEL] = strChannel.trim().isEmpty() ? "ARD" : strChannel.trim();
+//            // Filmliste verwendet genre als theme
+//            audioData.arr[AudioDataXml.AUDIO_GENRE] = strTheme.trim();
+//            audioData.arr[AudioDataXml.AUDIO_THEME] = strTheme.trim();
+//
+//            audioData.arr[AudioDataXml.AUDIO_DATE] = strDate.trim();
+//            audioData.arr[AudioDataXml.AUDIO_TITLE] = strTitle.trim();
+//
+//            audioData.arr[AudioDataXml.AUDIO_WEBSITE] = strWebsite.trim();
+//            audioData.arr[AudioDataXml.AUDIO_DESCRIPTION] = strDescription.trim();
+//            audioData.arr[AudioDataXml.AUDIO_DURATION] = strDuration.trim();
+//            getDate(strDate, audioData);
+//
+//            audioData.arr[AudioDataXml.AUDIO_URL] = strMp3Url;
+//            audioData.arr[AudioDataXml.AUDIO_PODCAST] = Boolean.FALSE.toString();
+//
+//            FilmDataMTP filmData = AudioFactory.getFilmData(audioData);
+//            audioDto.getFilmList().add(filmData);
+//            return true;
+//        }
+//
+//        return false;
+//    }
 
     private static void getDate(String date, AudioData audioData) {
         // "2026-03-27T15:00:00+01:00"

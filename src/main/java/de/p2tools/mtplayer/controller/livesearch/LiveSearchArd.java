@@ -2,6 +2,7 @@ package de.p2tools.mtplayer.controller.livesearch;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import de.p2tools.mtplayer.controller.config.ProgConfig;
+import de.p2tools.mtplayer.controller.config.ProgConst;
 import de.p2tools.mtplayer.controller.livesearch.ard.ArdDto;
 import de.p2tools.mtplayer.controller.livesearch.ard.ArdFilmDeserializer;
 import de.p2tools.mtplayer.controller.livesearch.ard.ArdSearchFactory;
@@ -106,12 +107,16 @@ public class LiveSearchArd {
             } while (!ardDto.addNextUrl().isEmpty() && count < 20);
 
             for (int i = 0; i < idList.size(); ++i) {
+                if (i > ProgConst.MAX_PODS_PER_CHANNEL) {
+                    break;
+                }
                 if (ardDto.isStop()) {
                     break;
                 }
+                LiveFactory.setProgress(LiveFactory.CHANNEL.ARD, i,
+                        Math.min(idList.size(), ProgConst.MAX_PODS_PER_CHANNEL));
 
                 addFilmWithId(ardDto, idList.get(i));
-                LiveFactory.setProgress(LiveFactory.CHANNEL.ARD, i, idList.size());
             }
         } catch (final Exception ex) {
             P2Log.errorLog(979858978, ex, "Url: " + url);

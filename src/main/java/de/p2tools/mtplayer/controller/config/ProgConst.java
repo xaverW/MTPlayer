@@ -61,6 +61,8 @@ public class ProgConst {
     public static final int LIST_FILM = 1;
     public static final int LIST_AUDIO = 2;
 
+    public final static int MAX_PODS_PER_CHANNEL = 100;
+
 
     public static final String M3U8_URL = "m3u8";
     public static final String REG_EX = Filter.FILTER_REG_EX;

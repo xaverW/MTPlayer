@@ -1,6 +1,7 @@
 package de.p2tools.mtplayer.controller.livesearch;
 
 import de.p2tools.mtplayer.controller.config.ProgConfig;
+import de.p2tools.mtplayer.controller.config.ProgConst;
 import de.p2tools.mtplayer.controller.livesearch.arte.ArteDto;
 import de.p2tools.mtplayer.controller.livesearch.arte.ArteSearchSitesFactory;
 import de.p2tools.mtplayer.controller.livesearch.arte.ArteSiteDto;
@@ -24,11 +25,15 @@ public class LiveSearchArte {
 
         // und jetzt die Seiten laden
         for (int i = 0; i < arteDto.getSiteDtos().size(); ++i) {
+            if (i > ProgConst.MAX_PODS_PER_CHANNEL) {
+                break;
+            }
             if (arteDto.isStop()) {
                 break;
             }
+            LiveFactory.setProgress(LiveFactory.CHANNEL.ARTE, i + 1,
+                    Math.min(arteDto.getSiteDtos().size(), ProgConst.MAX_PODS_PER_CHANNEL));
 
-            LiveFactory.setProgress(LiveFactory.CHANNEL.ARTE, i + 1, arteDto.getSiteDtos().size());
             addFilmWithId(arteDto, arteDto.getSiteDtos().get(i));
         }
         addFilm(arteDto);

@@ -1,6 +1,7 @@
 package de.p2tools.mtplayer.controller.livesearch;
 
 import de.p2tools.mtplayer.controller.config.ProgConfig;
+import de.p2tools.mtplayer.controller.config.ProgConst;
 import de.p2tools.mtplayer.controller.livesearch.tools.LiveFactory;
 import de.p2tools.mtplayer.controller.livesearch.zdf.ZdfBearerFactory;
 import de.p2tools.mtplayer.controller.livesearch.zdf.ZdfDto;
@@ -58,12 +59,15 @@ public class LiveSearchZdf {
 
     private void search(ZdfDto zdfDto, List<String> list) {
         for (int i = 0; i < list.size(); ++i) {
+            if (i > ProgConst.MAX_PODS_PER_CHANNEL) {
+                break;
+            }
             if (zdfDto.isStop()) {
                 break;
             }
 
+            LiveFactory.setProgress(LiveFactory.CHANNEL.ZDF, i, Math.min(list.size(), ProgConst.MAX_PODS_PER_CHANNEL));
             String url = list.get(i);
-            LiveFactory.setProgress(LiveFactory.CHANNEL.ZDF, i, list.size());
             url = addApiUrlBase("content/documents/" + url + ".json");
             new ZdfFilmDetailDeserializer(zdfDto).deserialize(url);
         }

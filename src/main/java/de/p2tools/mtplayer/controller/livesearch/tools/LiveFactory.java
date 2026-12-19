@@ -144,6 +144,27 @@ public class LiveFactory {
         P2Log.debugLog("Filme suchen: " + progress);
     }
 
+    public static void setProgress(CHANNEL channel, double count) {
+        switch (channel) {
+            case ARD -> Platform.runLater(() -> {
+                ardAct.set((int) count);
+                progressPropertyARD.setValue(count / ardMax.get());
+            });
+            case ARTE -> Platform.runLater(() -> {
+                arteAct.set((int) count);
+                progressPropertyARTE.setValue(count / arteMax.get());
+            });
+            case ZDF -> Platform.runLater(() -> {
+                zdfAct.set((int) count);
+                progressPropertyZDF.setValue(count / zdfMax.get());
+            });
+            case AUDIO -> Platform.runLater(() -> {
+                audioAct.set((int) count);
+                progressPropertyAUDIO.setValue(count / audioMax.get());
+            });
+        }
+    }
+
     public static void setProgressWait(CHANNEL channel) {
         switch (channel) {
             case ARD -> Platform.runLater(() -> {

@@ -15,15 +15,14 @@ public class LiveSearchAudio {
     public void loadLive(AudioDto audioDto) {
         LiveFactory.setProgressWait(LiveFactory.CHANNEL.AUDIO);
         audioDto.init();
-        audioDto.setSearchString(ProgConfig.LIVE_FILM_GUI_SEARCH_AUDIO.getValue());
+        audioDto.setSearchString(ProgConfig.LIVE_FILM_GUI_SEARCH_AUDIO.getValue().trim());
         SearchAudio.searchAudio(audioDto);
         addFilm(audioDto);
     }
 
     public void loadUrl(AudioDto audioDto) {
         LiveFactory.setProgressWait(LiveFactory.CHANNEL.AUDIO);
-        String url = ProgConfig.LIVE_FILM_GUI_SEARCH_URL_AUDIO.get().trim();
-        P2Log.sysLog("Filme suchen: " + url);
+        audioDto.setSearchPodUrl(ProgConfig.LIVE_FILM_GUI_SEARCH_URL_AUDIO.get().trim());
         audioDto.init();
         SearchAudio.searchEpisode(audioDto);
         addFilm(audioDto);

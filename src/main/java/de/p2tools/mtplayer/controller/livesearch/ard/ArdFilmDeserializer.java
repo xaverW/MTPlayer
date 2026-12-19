@@ -339,7 +339,7 @@ public class ArdFilmDeserializer {
         String dateValue = time.format(DATE_FORMAT);
         String timeValue = time.format(TIME_FORMAT);
         String baseUrl = videoUrls.get(LiveConst.Qualities.NORMAL);
-        FilmDataMTP film = new ZdfDatenFilm(sender, topic, "", title, baseUrl,
+        FilmDataMTP film = new ZdfDatenFilm(sender.isEmpty() ? "ARD" : sender, topic, "", title, baseUrl,
                 dateValue, timeValue, duration.orElse(Duration.ZERO).getSeconds(), description.orElse(""));
 
         if (videoUrls.containsKey(LiveConst.Qualities.SMALL)) {

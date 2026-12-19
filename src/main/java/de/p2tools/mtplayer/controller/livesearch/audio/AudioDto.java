@@ -22,24 +22,8 @@ import de.p2tools.mtplayer.controller.data.film.FilmDataMTP;
 import java.util.ArrayList;
 
 public class AudioDto {
-//    private String firstUrl = "";
-//
-//    private String genreUrl = "";
-//    private String genre = "";
-//
-//    private String websiteUrl = "";
-//    private String titleId = "";
-//    private String podId = "";
-//
-//    private String channel = "";
-//    private String theme = "";
-//    private String title = "";
-//    private String dateTime = "";
-//    private String duration = "";
-//    private String description = "";
-//    private String mp3Url = "";
-
     private String searchString = "";
+    private String searchPodUrl = "";
     private final ArrayList<FilmDataMTP> filmList = new ArrayList<>();
     private boolean stop = false;
 
@@ -60,6 +44,14 @@ public class AudioDto {
         this.searchString = searchString;
     }
 
+    public String getSearchPodUrl() {
+        return searchPodUrl;
+    }
+
+    public void setSearchPodUrl(String searchPodUrl) {
+        this.searchPodUrl = searchPodUrl;
+    }
+
     public ArrayList<FilmDataMTP> getFilmList() {
         return filmList;
     }
@@ -71,120 +63,4 @@ public class AudioDto {
     public void setStop(boolean stop) {
         this.stop = stop;
     }
-
-
-//    public String getFirstUrl() {
-//        return firstUrl;
-//    }
-//
-//    public void setFirstUrl(String firstUrl) {
-//        this.firstUrl = firstUrl;
-//    }
-//
-//    public String getGenreUrl() {
-//        return genreUrl;
-//    }
-//
-//    public void setGenreUrl(String genreUrl) {
-//        this.genreUrl = genreUrl;
-//    }
-//
-//    public String getGenre() {
-//        return genre;
-//    }
-//
-//    public void setGenre(String genre) {
-//        this.genre = genre;
-//    }
-//
-//    public String getWebsiteUrl() {
-//        return websiteUrl;
-//    }
-//
-//    public void setWebsiteUrl(String websiteUrl) {
-//        this.websiteUrl = websiteUrl;
-//    }
-//
-//    public String getTitleId() {
-//        return titleId;
-//    }
-//
-//    public void setTitleId(String titleId) {
-//        this.titleId = titleId;
-//    }
-//
-//    public String getPodId() {
-//        return podId;
-//    }
-//
-//    public void setPodId(String podId) {
-//        this.podId = podId;
-//    }
-//
-//    public String getChannel() {
-//        return channel;
-//    }
-//
-//    public void setChannel(String channel) {
-//        this.channel = channel;
-//    }
-//
-//    public String getTheme() {
-//        return theme;
-//    }
-//
-//    public void setTheme(String theme) {
-//        if (theme.isEmpty() || theme.equals("null")) {
-//            this.theme = "ARD";
-//        } else {
-//            this.theme = theme;
-//        }
-//    }
-
-//    public String getTitle() {
-//        return title;
-//    }
-//
-//    public void setTitle(String title) {
-//        if (title.isEmpty() || title.equals("null")) {
-//            this.title = "ARD";
-//        } else {
-//            this.title = title;
-//        }
-//    }
-//
-//    public String getDateTime() {
-//        return dateTime;
-//    }
-//
-//    public void setDateTime(String dateTime) {
-//        this.dateTime = dateTime;
-//    }
-//
-//    public String getDescription() {
-//        return description;
-//    }
-//
-//    public void setDescription(String description) {
-//        this.description = description;
-//    }
-//
-//    public String getDuration() {
-//        return duration;
-//    }
-//
-//    public void setDuration(String duration) {
-//        this.duration = duration;
-//    }
-//
-//    public String getMp3Url() {
-//        return mp3Url;
-//    }
-//
-//    public void setMp3Url(String mp3Url) {
-//        this.mp3Url = mp3Url;
-//        if (this.mp3Url.equals("null")) {
-//            this.mp3Url = "";
-//        }
-//    }
 }
