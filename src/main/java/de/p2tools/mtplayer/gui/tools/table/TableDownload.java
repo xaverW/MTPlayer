@@ -134,7 +134,7 @@ public class TableDownload extends PTable<DownloadData> {
 
         titleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
         titleColumn.getStyleClass().add("alignCenterLeft");
-        titleColumn.setComparator(sorter);
+//        titleColumn.setComparator(sorter);
 
         final TableColumn<DownloadData, Double> progressColumn = new TableColumn<>("Fortschritt"); //müssen sich unterscheiden!!
         progressColumn.setCellValueFactory(new PropertyValueFactory<>("guiProgress"));
