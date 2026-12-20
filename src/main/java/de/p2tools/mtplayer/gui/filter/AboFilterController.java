@@ -83,12 +83,6 @@ public class AboFilterController extends FilterController {
         addCont("Filtertext", cboSearchText, vBoxFilter);
         addCont("Beschreibung", cboDescription, vBoxFilter);
 
-        // Sortierung
-        FilterControllerSort filterControllerSort = new FilterControllerSort(FilterControllerSort.SORTER.ABO);
-        vBoxFilter.getChildren().addAll(/*P2GuiTools.getDistanceV(10),*/ filterControllerSort);
-        filterControllerSort.visibleProperty().bind(ProgConfig.SYSTEM_SORT_ABO_TABLE);
-        filterControllerSort.managedProperty().bind(filterControllerSort.visibleProperty());
-
         // State
         vBoxFilter.getChildren().add(P2GuiTools.getDistanceV(5));
         VBox vBoxState = new VBox(2);
@@ -119,6 +113,13 @@ public class AboFilterController extends FilterController {
         h.getChildren().addAll(lblTimeRange, P2GuiTools.getHBoxGrower(), lblTimeRangeValue);
         vBox.getChildren().addAll(h, slider, chkOld);
         vBoxFilter.getChildren().addAll(vBox);
+
+        // Sortierung
+        vBoxFilter.getChildren().add(P2GuiTools.getDistanceV(10));
+        FilterControllerSort filterControllerSort = new FilterControllerSort(FilterControllerSort.SORTER.ABO);
+        vBoxFilter.getChildren().addAll(/*P2GuiTools.getDistanceV(10),*/ filterControllerSort);
+        filterControllerSort.visibleProperty().bind(ProgConfig.SYSTEM_SORT_ABO_TABLE);
+        filterControllerSort.managedProperty().bind(filterControllerSort.visibleProperty());
 
         final Button btnHelpFilter = P2IconFactory.getHelpButton("Filter", HelpText.GUI_ABO_FILTER);
         Button btnClear = P2ButtonClearFilterFactory.getPButtonClearFilter();

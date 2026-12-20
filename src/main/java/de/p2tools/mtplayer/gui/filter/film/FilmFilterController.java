@@ -114,20 +114,25 @@ public class FilmFilterController extends FilterController {
 
         vBox.getChildren().addAll(filmFilterControllerFilter);
 
-        vBox.getChildren().addAll(P2GuiTools.getDistanceV(5), filterControllerSort);
         filterControllerSort.visibleProperty().bind(filterDto.audio ?
                 ProgConfig.SYSTEM_SORT_AUDIO_TABLE : ProgConfig.SYSTEM_SORT_FILM_TABLE);
         filterControllerSort.managedProperty().bind(filterControllerSort.visibleProperty());
 
+        VBox vBoxBig = new VBox();
+        vBoxBig.getChildren().addAll(P2GuiTools.getDistanceV(10));
+        vBoxBig.visibleProperty().bind(small.not());
+        vBoxBig.managedProperty().bind(small.not());
+        vBox.getChildren().add(vBoxBig);
+
         Region reg2 = P2GuiTools.getDistanceV(10); // small
+        vBox.getChildren().add(reg2); // small
         reg2.visibleProperty().bind(small);
         reg2.managedProperty().bind(small);
-        vBox.getChildren().add(reg2); // small
 
         Region reg3 = P2GuiTools.getVBoxGrower(); // all
+        vBox.getChildren().add(reg3); // all
         reg3.visibleProperty().bind(small.not());
         reg3.managedProperty().bind(small.not());
-        vBox.getChildren().add(reg3); // all
 
         vBox.getChildren().addAll(filmFilterControllerClearFilter); //  all
         filmFilterControllerClearFilter.visibleProperty().bind(small.not());
@@ -141,10 +146,34 @@ public class FilmFilterController extends FilterController {
         filmFilterControllerOnlyNew.visibleProperty().bind(small);
         filmFilterControllerOnlyNew.managedProperty().bind(small);
 
+        VBox vBoxSmall = new VBox();
+        vBoxSmall.getChildren().addAll(P2GuiTools.getDistanceV(10));
+        vBoxSmall.visibleProperty().bind(small);
+        vBoxSmall.managedProperty().bind(small);
+        vBox.getChildren().add(vBoxSmall);
+
+        if (small.get()) {
+            vBoxSmall.getChildren().addAll(P2GuiTools.getDistanceV(10),
+                    filterControllerSort);
+        } else {
+            vBoxBig.getChildren().addAll(P2GuiTools.getDistanceV(10),
+                    filterControllerSort);
+        }
+        small.addListener((u, o, n) -> {
+            if (small.get()) {
+                vBoxBig.getChildren().remove(filterControllerSort);
+                vBoxSmall.getChildren().add(filterControllerSort);
+
+            } else {
+                vBoxSmall.getChildren().remove(filterControllerSort);
+                vBoxBig.getChildren().add(filterControllerSort);
+            }
+        });
+
         Region reg4 = P2GuiTools.getVBoxGrower(); // small
+        vBox.getChildren().add(reg4); // small
         reg4.visibleProperty().bind(small);
         reg4.managedProperty().bind(small);
-        vBox.getChildren().add(reg4); // small
 
         vBox.getChildren().addAll(filmSmallFilterControllerFilter); // small
         filmSmallFilterControllerFilter.visibleProperty().bind(small);

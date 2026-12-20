@@ -71,6 +71,7 @@ public class LiveFilmFilterText extends VBox {
         addTxt("Titel", cboTitle, this);
 
         // Sortierung
+        this.getChildren().add(P2GuiTools.getDistanceV(10));
         FilterControllerSort filterControllerSort = new FilterControllerSort(FilterControllerSort.SORTER.LIVE);
         this.getChildren().addAll(filterControllerSort);
         filterControllerSort.visibleProperty().bind(ProgConfig.SYSTEM_SORT_LIVE_TABLE);
