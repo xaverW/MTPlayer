@@ -48,7 +48,7 @@ public class AboFilterController extends FilterController {
     private final Slider slider = new Slider();
     private final Label lblTimeRangeValue = new Label();
     private final CheckBox chkOld = new CheckBox("Nur markieren");
-    private final CheckBox chkNoFilm = new CheckBox("Kein Film in der Liste");
+    private final CheckBox chkNoFilm = new CheckBox("Keine Filme in der Filmliste");
     private final RadioButton rbAll = new RadioButton("Alle");
     private final RadioButton rbFilm = new RadioButton("Filme");
     private final RadioButton rbAudio = new RadioButton("Audios");
