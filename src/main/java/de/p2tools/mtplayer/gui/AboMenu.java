@@ -72,7 +72,7 @@ public class AboMenu {
                 P2IconFactory.P2ICON.P2_BTN_EDIT_B.getFontIcon());
 
         btNew.setOnAction(a -> {
-            AboListFactory.addNewAbo(ProgConst.LIST_FILM_AUDIO, "Neu", "", "", "");
+            AboListFactory.addNewAbo(ProgConst.LIST_ALL, "Neu", "", "", "");
             progData.aboGuiController.tableView.refresh();
             progData.aboGuiController.tableView.requestFocus();
         });
@@ -117,7 +117,7 @@ public class AboMenu {
         final MenuItem miChange = new MenuItem("Abos ändern");
         miChange.setOnAction(a -> AboListFactory.editAbo());
         final MenuItem miNew = new MenuItem("Neues Abo anlegen");
-        miNew.setOnAction(a -> AboListFactory.addNewAbo(ProgConst.LIST_FILM_AUDIO, "Neu", "", "", ""));
+        miNew.setOnAction(a -> AboListFactory.addNewAbo(ProgConst.LIST_ALL, "Neu", "", "", ""));
 
         final MenuItem miUndo = new MenuItem("Gelöschte wieder anlegen" + PShortKeyFactory.SHORT_CUT_LEER +
                 PShortcut.SHORTCUT_UNDO_DELETE.getActShortcut());

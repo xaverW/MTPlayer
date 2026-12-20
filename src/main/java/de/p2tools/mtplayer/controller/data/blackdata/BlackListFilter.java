@@ -21,7 +21,7 @@ import javafx.beans.property.*;
 
 public final class BlackListFilter {
 
-    private final IntegerProperty list = new SimpleIntegerProperty(ProgConst.LIST_FILM_AUDIO);
+    private final IntegerProperty list = new SimpleIntegerProperty(ProgConst.LIST_ALL);
     private final StringProperty channel = new SimpleStringProperty();
     private final StringProperty theme = new SimpleStringProperty("");
     private final StringProperty title = new SimpleStringProperty("");

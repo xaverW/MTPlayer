@@ -70,7 +70,7 @@ public class AboFactory {
     }
 
     public static String getSourceText(AboData abo) {
-        if (abo.getList() == ProgConst.LIST_FILM_AUDIO) {
+        if (abo.getList() == ProgConst.LIST_ALL) {
             return "Film/Audio";
         } else if (abo.getList() == ProgConst.LIST_FILM) {
             return "Film";
@@ -88,7 +88,7 @@ public class AboFactory {
 
         film.setLowerCase();
         final AboData aboData = ProgData.getInstance().aboList.stream()
-                .filter(abo -> abo.getList() == ProgConst.LIST_FILM_AUDIO ||
+                .filter(abo -> abo.getList() == ProgConst.LIST_ALL ||
                         audio && abo.getList() == ProgConst.LIST_AUDIO ||
                         !audio && abo.getList() == ProgConst.LIST_FILM)
 

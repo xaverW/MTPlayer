@@ -19,7 +19,6 @@ package de.p2tools.mtplayer.controller.starter;
 
 import de.p2tools.mtplayer.controller.ProgQuit;
 import de.p2tools.mtplayer.controller.config.ProgData;
-import de.p2tools.mtplayer.controller.data.download.DownloadConstants;
 import de.p2tools.mtplayer.controller.data.download.DownloadData;
 import de.p2tools.mtplayer.controller.data.download.DownloadFactoryStarts;
 import de.p2tools.mtplayer.gui.dialog.AutomodeContinueDialogController;
@@ -119,16 +118,12 @@ public class StarterThread {
         download.getStartDownloadDto().startDownload();
         Thread downloadThread;
 
-        switch (download.getType()) {
-            case DownloadConstants.TYPE_PROGRAM:
-                downloadThread = new DownloadExternal(progData, download);
-                downloadThread.start();
-                break;
-            case DownloadConstants.TYPE_DOWNLOAD:
-            default:
-                downloadThread = new DownloadDirectHttp(progData, download, bandwidthCalculationTimer);
-                downloadThread.start();
-                break;
+        if (download.isTypeDirect()) {
+            downloadThread = new DownloadDirectHttp(progData, download, bandwidthCalculationTimer);
+            downloadThread.start();
+        } else {
+            downloadThread = new DownloadExternal(progData, download);
+            downloadThread.start();
         }
     }
 }

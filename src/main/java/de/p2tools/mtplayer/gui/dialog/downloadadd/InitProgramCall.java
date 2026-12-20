@@ -17,7 +17,6 @@
 
 package de.p2tools.mtplayer.gui.dialog.downloadadd;
 
-import de.p2tools.mtplayer.controller.data.download.DownloadConstants;
 import de.p2tools.mtplayer.controller.data.download.DownloadFactoryMakeParameter;
 import de.p2tools.mtplayer.controller.data.setdata.ProgramData;
 import de.p2tools.p2lib.guitools.P2ClipBoardContext;
@@ -55,11 +54,11 @@ public class InitProgramCall {
     public void makeAct() {
         addDownloadDto.textAreaCallArray.setDisable(addDownloadDto.getAct().downloadIsRunning());
 
-        addDownloadDto.lblProgramIsDownload.setVisible(!addDownloadDto.getAct().download.getType().equals(DownloadConstants.TYPE_PROGRAM));
-        addDownloadDto.lblProgramIsDownload.setManaged(!addDownloadDto.getAct().download.getType().equals(DownloadConstants.TYPE_PROGRAM));
+        addDownloadDto.lblProgramIsDownload.setVisible(addDownloadDto.getAct().download.isTypeDirect());
+        addDownloadDto.lblProgramIsDownload.setManaged(addDownloadDto.getAct().download.isTypeDirect());
 
-        addDownloadDto.vBoxProgramCall.setVisible(addDownloadDto.getAct().download.getType().equals(DownloadConstants.TYPE_PROGRAM));
-        addDownloadDto.vBoxProgramCall.setManaged(addDownloadDto.getAct().download.getType().equals(DownloadConstants.TYPE_PROGRAM));
+        addDownloadDto.vBoxProgramCall.setVisible((!addDownloadDto.getAct().download.isTypeDirect()));
+        addDownloadDto.vBoxProgramCall.setManaged((!addDownloadDto.getAct().download.isTypeDirect()));
 
         addDownloadDto.textAreaProg.setText(addDownloadDto.getAct().download.getProgramCall());
         addDownloadDto.textAreaCallArray.setText(addDownloadDto.getAct().download.getProgramCallArray());

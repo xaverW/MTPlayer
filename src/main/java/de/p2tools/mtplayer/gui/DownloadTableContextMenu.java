@@ -131,11 +131,11 @@ public class DownloadTableContextMenu {
         miBlack.setOnAction(event -> BlacklistFactory.addBlackFilm(BlacklistFactory.BLACK_SRC.DOWNLOAD));
 
         final MenuItem miBlackSenderTheme = new MenuItem("Sender und Thema direkt in die Blacklist einfügen");
-        miBlackSenderTheme.setOnAction(event -> BlacklistFactory.addBlack(ProgConst.LIST_FILM_AUDIO, downloadData.getChannel(), downloadData.getTheme(), ""));
+        miBlackSenderTheme.setOnAction(event -> BlacklistFactory.addBlack(ProgConst.LIST_ALL, downloadData.getChannel(), downloadData.getTheme(), ""));
         final MenuItem miBlackTheme = new MenuItem("Thema direkt in die Blacklist einfügen");
-        miBlackTheme.setOnAction(event -> BlacklistFactory.addBlack(ProgConst.LIST_FILM_AUDIO, "", downloadData.getTheme(), ""));
+        miBlackTheme.setOnAction(event -> BlacklistFactory.addBlack(ProgConst.LIST_ALL, "", downloadData.getTheme(), ""));
         final MenuItem miBlackTitle = new MenuItem("Titel direkt in die Blacklist einfügen");
-        miBlackTitle.setOnAction(event -> BlacklistFactory.addBlack(ProgConst.LIST_FILM_AUDIO, "", "", downloadData.getTitle()));
+        miBlackTitle.setOnAction(event -> BlacklistFactory.addBlack(ProgConst.LIST_ALL, "", "", downloadData.getTitle()));
 
         miBlack.setDisable(downloadData == null);
         miBlackSenderTheme.setDisable(downloadData == null);

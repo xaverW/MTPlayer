@@ -267,7 +267,7 @@ public class AboGuiController extends AnchorPane {
         progData.aboList.forEach(a -> a.setMarkOld(false));
 
         Predicate<AboData> predicate = aboData -> true;
-        if (list != ProgConst.LIST_FILM_AUDIO) {
+        if (list != ProgConst.LIST_ALL) {
             predicate = predicate.and(aboData -> aboData.getList() == list);
         }
 

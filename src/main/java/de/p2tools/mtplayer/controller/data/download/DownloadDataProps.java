@@ -86,7 +86,7 @@ public class DownloadDataProps extends P2DataSample<DownloadData> {
     private final StringProperty destPath = new SimpleStringProperty("");
     private final StringProperty destPathFile = new SimpleStringProperty("");
 
-    private final StringProperty type = new SimpleStringProperty(DownloadConstants.TYPE_DOWNLOAD);
+    private final BooleanProperty typeDirect = new SimpleBooleanProperty(true);
     private final StringProperty source = new SimpleStringProperty(DownloadConstants.ALL);
     private final BooleanProperty placedBack = new SimpleBooleanProperty(false);
     private final BooleanProperty infoFile = new SimpleBooleanProperty(false);
@@ -99,7 +99,7 @@ public class DownloadDataProps extends P2DataSample<DownloadData> {
             urlWebsite, historyUrl, urlSubtitle,
             setDataId, programName, programCall, programCallArray, programDownloadmanager, startTime,
             destFileName, destPath, destPathFile,
-            type, source, placedBack, infoFile, subtitle};
+            typeDirect, source, placedBack, infoFile, subtitle};
 
     public static final String TAG = "DownloadData";
 
@@ -157,7 +157,7 @@ public class DownloadDataProps extends P2DataSample<DownloadData> {
         list.add(new Config_stringProp("destFileName", destFileName));
         list.add(new Config_stringProp("destPath", destPath));
         list.add(new Config_stringProp("destPathFile", destPathFile));
-        list.add(new Config_stringProp("type", type));
+        list.add(new Config_boolProp("typeDirect", typeDirect));
         list.add(new Config_stringProp("source", source));
         list.add(new Config_boolProp("placedBack", placedBack));
         list.add(new Config_boolProp("infoFile", infoFile));
@@ -730,16 +730,16 @@ public class DownloadDataProps extends P2DataSample<DownloadData> {
     }
     //======
 
-    public String getType() {
-        return type.get();
+    public boolean isTypeDirect() {
+        return typeDirect.get();
     }
 
-    public StringProperty typeProperty() {
-        return type;
+    public BooleanProperty typeDirectProperty() {
+        return typeDirect;
     }
 
-    public void setType(String type) {
-        this.type.set(type);
+    public void setTypeDirect(boolean typeDirect) {
+        this.typeDirect.set(typeDirect);
     }
 
     public String getSource() {

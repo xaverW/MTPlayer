@@ -451,13 +451,13 @@ public class DownloadGuiController extends AnchorPane {
             final String sender = ProgConfig.FILTER_DOWNLOAD_CHANNEL.getValueSafe();
             final String abo = ProgConfig.FILTER_DOWNLOAD_ABO.getValueSafe();
             final String source = ProgConfig.FILTER_DOWNLOAD_SOURCE.getValueSafe();
-            final String type = ProgConfig.FILTER_DOWNLOAD_TYPE.getValueSafe();
+            final int type = ProgConfig.FILTER_DOWNLOAD_TYPE.get();
             final String state = ProgConfig.FILTER_DOWNLOAD_STATE.getValueSafe();
             final String themeTitle = ProgConfig.FILTER_DOWNLOAD_THEME_TITLE.getValueSafe().toLowerCase();
 
             predicate = predicate.and(download -> !download.isPlacedBack());
 
-            if (list != ProgConst.LIST_FILM_AUDIO) {
+            if (list != ProgConst.LIST_ALL) {
                 predicate = predicate.and(downloadData ->
                         list == ProgConst.LIST_FILM && !downloadData.isAudio() ||
                                 list == ProgConst.LIST_AUDIO && downloadData.isAudio());
@@ -474,8 +474,13 @@ public class DownloadGuiController extends AnchorPane {
             if (!source.isEmpty()) {
                 predicate = predicate.and(downloadData -> downloadData.getSource().equals(source));
             }
-            if (!type.isEmpty()) {
-                predicate = predicate.and(downloadData -> downloadData.getType().equals(type));
+//            if (!type.isEmpty()) {
+//                predicate = predicate.and(downloadData -> downloadData.getType().equals(type));
+//            }
+            if (type != ProgConst.TYPE_ALL) {
+                predicate = predicate.and(downloadData ->
+                        type == ProgConst.TYPE_DIRECT && downloadData.isTypeDirect() ||
+                                type == ProgConst.TYPE_PROGRAM && !downloadData.isTypeDirect());
             }
             if (!state.isEmpty()) {
                 predicate = predicate.and(downloadData -> state.equals(DownloadConstants.STATE_COMBO_NOT_STARTED) && !downloadData.isStarted() ||

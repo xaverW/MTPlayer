@@ -35,7 +35,7 @@ public class BlacklistFactory {
 
     public static List<BlackData> getSubList(boolean audio, List<BlackData> list) {
         final List<BlackData> ret = new ArrayList<>();
-        list.stream().filter(b -> b.getList() == ProgConst.LIST_FILM_AUDIO ||
+        list.stream().filter(b -> b.getList() == ProgConst.LIST_ALL ||
                         audio && b.getList() == ProgConst.LIST_AUDIO ||
                         !audio && b.getList() == ProgConst.LIST_FILM)
                 .forEach(ret::add);
@@ -84,7 +84,7 @@ public class BlacklistFactory {
             if (downloadData.isEmpty()) {
                 return;
             }
-            blackData = new BlackData(ProgConst.LIST_FILM_AUDIO, downloadData.get().getChannel(), downloadData.get().getTheme(),
+            blackData = new BlackData(ProgConst.LIST_ALL, downloadData.get().getChannel(), downloadData.get().getTheme(),
                     downloadData.get().getTitle(), "");
         }
 
@@ -125,7 +125,7 @@ public class BlacklistFactory {
             return;
         }
 
-        addBlack(ProgConst.LIST_FILM_AUDIO, "", "", downloadData.get().getTitle());
+        addBlack(ProgConst.LIST_ALL, "", "", downloadData.get().getTitle());
     }
 
     public static void addBlackSenderThemeDownload() {
@@ -136,7 +136,7 @@ public class BlacklistFactory {
             return;
         }
 
-        addBlack(ProgConst.LIST_FILM_AUDIO, downloadData.get().getChannel(), downloadData.get().getTheme(), "");
+        addBlack(ProgConst.LIST_ALL, downloadData.get().getChannel(), downloadData.get().getTheme(), "");
     }
 
     public static void addBlackThemeDownload() {
@@ -147,7 +147,7 @@ public class BlacklistFactory {
             return;
         }
 
-        addBlack(ProgConst.LIST_FILM_AUDIO, "", downloadData.get().getTheme(), "");
+        addBlack(ProgConst.LIST_ALL, "", downloadData.get().getTheme(), "");
     }
 
     public static void addBlack(int list, String sender, String theme, String titel) {

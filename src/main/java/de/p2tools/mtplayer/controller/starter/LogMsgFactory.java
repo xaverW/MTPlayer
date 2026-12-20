@@ -56,7 +56,7 @@ public class LogMsgFactory {
         list.add("Titel: " + (download.getTitle()));
         list.add("URL: " + download.getUrl());
         list.add("Vorgegebene Startzeit: " + download.getStartTime());
-        if (download.getType().equals(DownloadConstants.TYPE_DOWNLOAD)) {
+        if (download.isTypeDirect()) {
             list.add(DownloadConstants.TYPE_DOWNLOAD);
         } else {
             list.add("Programmaufruf: " + download.getProgramCall());
@@ -85,7 +85,7 @@ public class LogMsgFactory {
         list.add("URL: " + download.getUrl());
         list.add("Vorgegebene Startzeit: " + download.getStartTime());
         list.add("Download Startzeit: " + P2DateConst.F_FORMAT_HH__mm__ss.format(download.getStartDownloadDto().getStartTime()));
-        if (download.getType().equals(DownloadConstants.TYPE_DOWNLOAD)) {
+        if (download.isTypeDirect()) {
             list.add(DownloadConstants.TYPE_DOWNLOAD);
         } else {
             list.add("Programmaufruf: " + download.getProgramCall());
@@ -160,7 +160,7 @@ public class LogMsgFactory {
             list.add("Dauer: " + startDownloadDto.getStartTime().diffInMinutes() + " Min");
         }
 
-        if (download.getType().equals(DownloadConstants.TYPE_DOWNLOAD)) {
+        if (download.isTypeDirect()) {
             if (startDownloadDto.getInputStream() != null) {
                 list.add("==== ==== ==== ==== ==== ==== ==== ==== ==== ");
                 list.add("Bandbreite:    " + SizeTools.humanReadableByteCount(startDownloadDto.getInputStream().getSumBandwidth(), true));
@@ -182,7 +182,7 @@ public class LogMsgFactory {
 
         list.add("==== ==== ==== ==== ==== ==== ==== ==== ==== ");
         list.add("URL: " + download.getUrl());
-        if (download.getType().equals(DownloadConstants.TYPE_DOWNLOAD)) {
+        if (download.isTypeDirect()) {
             list.add(DownloadConstants.TYPE_DOWNLOAD);
         } else {
             list.add("Programmaufruf: " + download.getProgramCall());

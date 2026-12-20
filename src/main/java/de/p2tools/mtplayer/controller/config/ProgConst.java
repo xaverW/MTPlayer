@@ -57,9 +57,13 @@ public class ProgConst {
     public static final int SEARCH_FAST_THEME = 1;
     public static final int SEARCH_FAST_TITLE = 2;
 
-    public static final int LIST_FILM_AUDIO = 0;
+    public static final int LIST_ALL = 0;
     public static final int LIST_FILM = 1;
     public static final int LIST_AUDIO = 2;
+
+    public static final int TYPE_ALL = 0;
+    public static final int TYPE_DIRECT = 1;
+    public static final int TYPE_PROGRAM = 2;
 
     public final static int MAX_PODS_PER_CHANNEL = 100;
 

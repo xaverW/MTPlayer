@@ -463,7 +463,7 @@ public class ProgConfig extends P2DataProgConfig {
     public static StringProperty FILTER_ABO_SEARCH_TEXT = addStrProp("filter-abo-search-text");
     public static StringProperty FILTER_ABO_DESCRIPTION = addStrProp("filter-abo-description");
     public static StringProperty FILTER_ABO_TYPE = addStrProp("filter-abo-type");
-    public static IntegerProperty FILTER_ABO_LIST = addIntProp("filter-abo-list", ProgConst.LIST_FILM_AUDIO);
+    public static IntegerProperty FILTER_ABO_LIST = addIntProp("filter-abo-list", ProgConst.LIST_ALL);
     public static DoubleProperty FILTER_ABO_LAST_ABO = addDoubleProp("filter-abo-last-Abo", 0);
     public static BooleanProperty FILTER_ABO_ONLY_MARK = addBoolProp("filter-abo-only-mark", false);
 
@@ -471,7 +471,7 @@ public class ProgConfig extends P2DataProgConfig {
     public static IntegerProperty FILTER_DOWNLOAD_LIST = addIntProp("filter-download-list");
     public static StringProperty FILTER_DOWNLOAD_CHANNEL = addStrProp("filter-download-channel");
     public static StringProperty FILTER_DOWNLOAD_SOURCE = addStrProp("filter-download-source");
-    public static StringProperty FILTER_DOWNLOAD_TYPE = addStrProp("filter-download-type");
+    public static IntegerProperty FILTER_DOWNLOAD_TYPE = addIntProp("filter-download-type"); // direkt/Progremm
     public static StringProperty FILTER_DOWNLOAD_ABO = addStrProp("filter-download-abo");
     public static StringProperty FILTER_DOWNLOAD_STATE = addStrProp("filter-download-state");
     public static StringProperty FILTER_DOWNLOAD_THEME_TITLE = addStrProp("filter-download-theme-title");

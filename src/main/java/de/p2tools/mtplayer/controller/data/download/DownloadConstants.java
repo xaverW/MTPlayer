@@ -53,7 +53,7 @@ public class DownloadConstants {
     public static final String SRC_COMBO_DOWNLOAD = "nur Downloads";
     public static final String SRC_COMBO_ABO = "nur Abos";
 
-    public static final String TYPE_DOWNLOAD = "direkter Download";
+    public static final String TYPE_DOWNLOAD = "Direkter Download";
     public static final String TYPE_PROGRAM = "Programm";
 
     public static final String TYPE_COMBO_DOWNLOAD = "nur direkte Downloads";

@@ -95,19 +95,19 @@ public class DownloadFactoryMakeParameter {
 
             if (setData.isPlay()) {
                 // Play läuft immer über ein Programm
-                downloadData.setType(DownloadConstants.TYPE_PROGRAM);
+                downloadData.setTypeDirect(false);
 
             } else if (setData.isButton() && !setData.isSaveAbo()) {
                 // nur Button: immer übers Programm
-                downloadData.setType(DownloadConstants.TYPE_PROGRAM);
+                downloadData.setTypeDirect(false);
 
             } else if (setData.checkDownloadDirect(downloadData.getUrl())) {
                 // wenn die URL passt
-                downloadData.setType(DownloadConstants.TYPE_DOWNLOAD);
+                downloadData.setTypeDirect(true);
 
             } else {
                 // dann der Rest übers Programm
-                downloadData.setType(DownloadConstants.TYPE_PROGRAM);
+                downloadData.setTypeDirect(false);
             }
 
 //            if (downloadData.getType().equals(DownloadConstants.TYPE_PROGRAM) && programData == null) {
@@ -116,8 +116,8 @@ public class DownloadFactoryMakeParameter {
 //                return false;
 //            }
 
-            if (downloadData.getType().equals(DownloadConstants.TYPE_DOWNLOAD)) {
-                downloadData.setProgramName(DownloadConstants.TYPE_DOWNLOAD);
+            if (downloadData.isTypeDirect()) {
+                downloadData.setProgramName(/*DownloadConstants.TYPE_DOWNLOAD*/"");
                 downloadData.setProgramDownloadmanager(false);
 
             } else {
@@ -140,7 +140,7 @@ public class DownloadFactoryMakeParameter {
     }
 
     private static void buildProgParameter(DownloadData download, ProgramData program) {
-        if (program == null || download.getType().equals(DownloadConstants.TYPE_DOWNLOAD)) {
+        if (program == null || download.isTypeDirect()) {
             download.setProgramCall("");
             download.setProgramCallArray("");
 

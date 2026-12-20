@@ -100,7 +100,7 @@ public class InitChannelTTDescription {
         addAboDto.chkActive.setSelected(addAboDto.getAct().abo.isActive());
         addAboDto.rbFilm.setSelected(addAboDto.getAct().abo.getList() == ProgConst.LIST_FILM);
         addAboDto.rbAudio.setSelected(addAboDto.getAct().abo.getList() == ProgConst.LIST_AUDIO);
-        addAboDto.rbFilmAudio.setSelected(addAboDto.getAct().abo.getList() == ProgConst.LIST_FILM_AUDIO);
+        addAboDto.rbFilmAudio.setSelected(addAboDto.getAct().abo.getList() == ProgConst.LIST_ALL);
         addAboDto.textAreaDescription.setText(addAboDto.getAct().abo.getDescription());
         addAboDto.channelProperty.setValue(addAboDto.getAct().abo.getChannel());
         addAboDto.textAreaTheme.setText(addAboDto.getAct().abo.getTheme());
@@ -130,7 +130,7 @@ public class InitChannelTTDescription {
                 } else if (addAboDto.rbAudio.isSelected()) {
                     addAboData.abo.setList(ProgConst.LIST_AUDIO);
                 } else {
-                    addAboData.abo.setList(ProgConst.LIST_FILM_AUDIO);
+                    addAboData.abo.setList(ProgConst.LIST_ALL);
                 }
             });
         } else {
@@ -139,7 +139,7 @@ public class InitChannelTTDescription {
             } else if (addAboDto.rbAudio.isSelected()) {
                 addAboDto.getAct().abo.setList(ProgConst.LIST_AUDIO);
             } else {
-                addAboDto.getAct().abo.setList(ProgConst.LIST_FILM_AUDIO);
+                addAboDto.getAct().abo.setList(ProgConst.LIST_ALL);
             }
         }
     }

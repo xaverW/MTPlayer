@@ -126,18 +126,18 @@ public class AddBlackListDialogController extends P2DialogExtra {
         rbAudio.setToggleGroup(toggleGroupList);
         toggleGroupList.selectedToggleProperty().addListener((u, o, n) -> {
             if (rbFilmAudio.isSelected()) {
-                blackData.setList(ProgConst.LIST_FILM_AUDIO);
+                blackData.setList(ProgConst.LIST_ALL);
             } else if (rbFilm.isSelected()) {
                 blackData.setList(ProgConst.LIST_FILM);
             } else {
                 blackData.setList(ProgConst.LIST_AUDIO);
             }
         });
-        rbFilmAudio.setSelected(blackData.getList() == ProgConst.LIST_FILM_AUDIO);
+        rbFilmAudio.setSelected(blackData.getList() == ProgConst.LIST_ALL);
         rbFilm.setSelected(blackData.getList() == ProgConst.LIST_FILM);
         rbAudio.setSelected(blackData.getList() == ProgConst.LIST_AUDIO);
         btnList.setOnAction(a -> {
-            rbFilmAudio.setSelected(list == ProgConst.LIST_FILM_AUDIO);
+            rbFilmAudio.setSelected(list == ProgConst.LIST_ALL);
             rbFilm.setSelected(list == ProgConst.LIST_FILM);
             rbAudio.setSelected(list == ProgConst.LIST_AUDIO);
         });

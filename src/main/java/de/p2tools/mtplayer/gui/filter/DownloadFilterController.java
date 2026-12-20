@@ -40,15 +40,18 @@ public class DownloadFilterController extends FilterController {
 
     //    private final ComboBox<String> cboList = new ComboBox<>(); //Downloadquelle: Filme/Audios
     private final ComboBox<String> cboSrc = new ComboBox<>(); //Downloadquelle: Abo, manuell gestartet
-    private final ComboBox<String> cboKind = new ComboBox<>(); //Download über Programm / direkter Downlaod, http
+    //    private final ComboBox<String> cboKind = new ComboBox<>(); //Download über Programm / direkter Downlaod, http
     private final P2CboCheckBoxListString mbChannel;
     private final ComboBox<String> cboAbo = new ComboBox<>();
     private final ComboBox<String> cboState = new ComboBox<>();
     private final PCboString cboThemeTitle;
+
     private final RadioButton rbAll = new RadioButton("Alle");
     private final RadioButton rbFilm = new RadioButton("Filme");
     private final RadioButton rbAudio = new RadioButton("Audios");
-
+    private final RadioButton rbTypeAll = new RadioButton("Alle");
+    private final RadioButton rbTypeDirect = new RadioButton("Direkt");
+    private final RadioButton rbTypeProgram = new RadioButton("Programm");
 
     private final Spinner<Integer> spinnerAnz = new Spinner<>(1, 9, 1);
     private final Slider sliderBandwidth = new Slider();
@@ -90,16 +93,21 @@ public class DownloadFilterController extends FilterController {
 
         addCont("Abo", cboAbo, vBoxFilter);
 //        addCont("Liste", cboList, vBoxFilter);
-
-        addCont("Downloadart", cboKind, vBoxFilter);
+//        addCont("Downloadart", cboKind, vBoxFilter);
         addCont("Status", cboState, vBoxFilter);
 
         vBoxFilter.getChildren().add(P2GuiTools.getDistanceV(10));
+        VBox vBoxType = new VBox(2);
+        HBox hBoxType = new HBox(P2LibConst.SPACING_HBOX);
+        hBoxType.getChildren().addAll(rbTypeAll, rbTypeDirect, rbTypeProgram);
+        vBoxType.getChildren().addAll(new Label("Downloadart"), hBoxType);
+        vBoxFilter.getChildren().add(vBoxType);
+
+        vBoxFilter.getChildren().add(P2GuiTools.getDistanceV(10));
         VBox vBoxRadio = new VBox(2);
-        Label lblRadio = new Label("Downloads für Liste");
         HBox hBoxRadio = new HBox(P2LibConst.SPACING_HBOX);
         hBoxRadio.getChildren().addAll(rbAll, rbFilm, rbAudio);
-        vBoxRadio.getChildren().addAll(lblRadio, hBoxRadio);
+        vBoxRadio.getChildren().addAll(new Label("Downloads für Liste"), hBoxRadio);
         vBoxFilter.getChildren().add(vBoxRadio);
 
         // Sortierung
@@ -109,7 +117,6 @@ public class DownloadFilterController extends FilterController {
         filterControllerSort.managedProperty().bind(filterControllerSort.visibleProperty());
 
         final Button btnHelpFilter = P2IconFactory.getHelpButton("Filter", HelpText.GUI_DOWNLOAD_FILTER);
-
         vBoxFilter.getChildren().addAll(P2GuiTools.getDistanceV(20));
         HBox hBox = new HBox(P2LibConst.SPACING_HBOX);
         hBox.setAlignment(Pos.CENTER);
@@ -148,7 +155,6 @@ public class DownloadFilterController extends FilterController {
                 DownloadConstants.SRC_COMBO_ABO);
         Bindings.bindBidirectional(cboSrc.valueProperty(), ProgConfig.FILTER_DOWNLOAD_SOURCE,
                 new StringConverter<>() {
-
                     @Override
                     public String fromString(String cb) {
                         switch (cb) {
@@ -178,40 +184,40 @@ public class DownloadFilterController extends FilterController {
                     }
                 });
 
-        cboKind.getItems().addAll(DownloadConstants.ALL,
-                DownloadConstants.TYPE_COMBO_DOWNLOAD,
-                DownloadConstants.TYPE_COMBO_PROGRAM);
-        Bindings.bindBidirectional(cboKind.valueProperty(), ProgConfig.FILTER_DOWNLOAD_TYPE,
-                new StringConverter<>() {
-
-                    @Override
-                    public String fromString(String cb) {
-                        switch (cb) {
-                            case DownloadConstants.ALL:
-                                return DownloadConstants.ALL;
-                            case DownloadConstants.TYPE_COMBO_DOWNLOAD:
-                                return DownloadConstants.TYPE_DOWNLOAD;
-                            case DownloadConstants.TYPE_COMBO_PROGRAM:
-                                return DownloadConstants.TYPE_PROGRAM;
-                            default:
-                                return DownloadConstants.ALL;
-                        }
-                    }
-
-                    @Override
-                    public String toString(String prop) {
-                        switch (prop) {
-                            case DownloadConstants.ALL:
-                                return DownloadConstants.ALL;
-                            case DownloadConstants.TYPE_DOWNLOAD:
-                                return DownloadConstants.TYPE_COMBO_DOWNLOAD;
-                            case DownloadConstants.TYPE_PROGRAM:
-                                return DownloadConstants.TYPE_COMBO_PROGRAM;
-                            default:
-                                return DownloadConstants.ALL;
-                        }
-                    }
-                });
+//        cboKind.getItems().addAll(DownloadConstants.ALL,
+//                DownloadConstants.TYPE_COMBO_DOWNLOAD,
+//                DownloadConstants.TYPE_COMBO_PROGRAM);
+//        Bindings.bindBidirectional(cboKind.valueProperty(), ProgConfig.FILTER_DOWNLOAD_TYPE,
+//                new StringConverter<>() {
+//
+//                    @Override
+//                    public String fromString(String cb) {
+//                        switch (cb) {
+//                            case DownloadConstants.ALL:
+//                                return DownloadConstants.ALL;
+//                            case DownloadConstants.TYPE_COMBO_DOWNLOAD:
+//                                return DownloadConstants.TYPE_DOWNLOAD;
+//                            case DownloadConstants.TYPE_COMBO_PROGRAM:
+//                                return DownloadConstants.TYPE_PROGRAM;
+//                            default:
+//                                return DownloadConstants.ALL;
+//                        }
+//                    }
+//
+//                    @Override
+//                    public String toString(String prop) {
+//                        switch (prop) {
+//                            case DownloadConstants.ALL:
+//                                return DownloadConstants.ALL;
+//                            case DownloadConstants.TYPE_DOWNLOAD:
+//                                return DownloadConstants.TYPE_COMBO_DOWNLOAD;
+//                            case DownloadConstants.TYPE_PROGRAM:
+//                                return DownloadConstants.TYPE_COMBO_PROGRAM;
+//                            default:
+//                                return DownloadConstants.ALL;
+//                        }
+//                    }
+//                });
 
         cboState.getItems().addAll(DownloadConstants.ALL,
                 DownloadConstants.STATE_COMBO_NOT_STARTED,
@@ -224,9 +230,10 @@ public class DownloadFilterController extends FilterController {
         cboAbo.setItems(ThemeListFactory.allAboNamesList);
         cboAbo.valueProperty().bindBidirectional(ProgConfig.FILTER_DOWNLOAD_ABO);
 
+        // Liste
         rbAll.selectedProperty().addListener((u, o, n) -> {
             if (rbAll.isSelected())
-                ProgConfig.FILTER_DOWNLOAD_LIST.set(ProgConst.LIST_FILM_AUDIO);
+                ProgConfig.FILTER_DOWNLOAD_LIST.set(ProgConst.LIST_ALL);
         });
         rbFilm.selectedProperty().addListener((u, o, n) -> {
             if (rbFilm.isSelected())
@@ -237,14 +244,37 @@ public class DownloadFilterController extends FilterController {
                 ProgConfig.FILTER_DOWNLOAD_LIST.set(ProgConst.LIST_AUDIO);
         });
         ProgConfig.FILTER_DOWNLOAD_LIST.addListener((u, o, n) -> {
-            rbAll.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_FILM_AUDIO);
+            rbAll.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_ALL);
             rbFilm.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_FILM);
             rbAudio.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_AUDIO);
         });
 
-        rbAll.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_FILM_AUDIO);
+        // Art
+        rbAll.setSelected(ProgConfig.FILTER_DOWNLOAD_TYPE.get() == ProgConst.LIST_ALL);
         rbFilm.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_FILM);
         rbAudio.setSelected(ProgConfig.FILTER_DOWNLOAD_LIST.get() == ProgConst.LIST_AUDIO);
+
+        rbTypeAll.selectedProperty().addListener((u, o, n) -> {
+            if (rbTypeAll.isSelected())
+                ProgConfig.FILTER_DOWNLOAD_TYPE.set(ProgConst.TYPE_ALL);
+        });
+        rbTypeDirect.selectedProperty().addListener((u, o, n) -> {
+            if (rbTypeDirect.isSelected())
+                ProgConfig.FILTER_DOWNLOAD_TYPE.set(ProgConst.TYPE_DIRECT);
+        });
+        rbTypeProgram.selectedProperty().addListener((u, o, n) -> {
+            if (rbTypeProgram.isSelected())
+                ProgConfig.FILTER_DOWNLOAD_TYPE.set(ProgConst.TYPE_PROGRAM);
+        });
+        ProgConfig.FILTER_DOWNLOAD_TYPE.addListener((u, o, n) -> {
+            rbTypeAll.setSelected(ProgConfig.FILTER_DOWNLOAD_TYPE.get() == ProgConst.TYPE_ALL);
+            rbTypeDirect.setSelected(ProgConfig.FILTER_DOWNLOAD_TYPE.get() == ProgConst.TYPE_DIRECT);
+            rbTypeProgram.setSelected(ProgConfig.FILTER_DOWNLOAD_TYPE.get() == ProgConst.TYPE_PROGRAM);
+        });
+
+        rbTypeAll.setSelected(ProgConfig.FILTER_DOWNLOAD_TYPE.get() == ProgConst.TYPE_ALL);
+        rbTypeDirect.setSelected(ProgConfig.FILTER_DOWNLOAD_TYPE.get() == ProgConst.TYPE_DIRECT);
+        rbTypeProgram.setSelected(ProgConfig.FILTER_DOWNLOAD_TYPE.get() == ProgConst.TYPE_PROGRAM);
     }
 
     private void initNumberDownloads() {
@@ -264,9 +294,9 @@ public class DownloadFilterController extends FilterController {
         if (cboSrc.getSelectionModel() != null) {
             cboSrc.getSelectionModel().selectFirst();
         }
-        if (cboKind.getSelectionModel() != null) {
-            cboKind.getSelectionModel().selectFirst();
-        }
+//        if (cboKind.getSelectionModel() != null) {
+//            cboKind.getSelectionModel().selectFirst();
+//        }
 
         ProgConfig.FILTER_DOWNLOAD_CHANNEL.setValue("");
         if (cboAbo.getSelectionModel() != null) {
@@ -278,6 +308,7 @@ public class DownloadFilterController extends FilterController {
         if (cboThemeTitle.getSelectionModel() != null) {
             cboThemeTitle.getSelectionModel().selectFirst();
         }
-        ProgConfig.FILTER_DOWNLOAD_LIST.set(ProgConst.LIST_FILM_AUDIO);
+        ProgConfig.FILTER_DOWNLOAD_LIST.set(ProgConst.LIST_ALL);
+        ProgConfig.FILTER_DOWNLOAD_TYPE.set(ProgConst.TYPE_ALL);
     }
 }

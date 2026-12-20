@@ -29,4 +29,25 @@ public class TableDownloadFactory {
             }
         });
     }
+
+    public static void columnFactoryType(TableColumn<DownloadData, Boolean> column) {
+        column.setCellFactory(c -> new TableCell<>() {
+            @Override
+            protected void updateItem(Boolean item, boolean empty) {
+                super.updateItem(item, empty);
+
+                if (item == null || empty) {
+                    setText(null);
+                    setStyle("");
+                    return;
+                }
+
+                if (item) {
+                    setText("Direkt");
+                } else {
+                    setText("Programm");
+                }
+            }
+        });
+    }
 }

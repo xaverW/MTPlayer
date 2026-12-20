@@ -98,7 +98,7 @@ public class PaneBlackList {
     private final ChangeListener<Toggle> changeListener = (u, o, n) -> {
         if (blackData != null) {
             if (rbFilmAudio.isSelected()) {
-                blackData.setList(ProgConst.LIST_FILM_AUDIO);
+                blackData.setList(ProgConst.LIST_ALL);
             } else if (rbFilm.isSelected()) {
                 blackData.setList(ProgConst.LIST_FILM);
             } else {
@@ -479,7 +479,7 @@ public class PaneBlackList {
 
         blackData = blackDataAct;
         if (blackData != null) {
-            rbFilmAudio.setSelected(blackData.getList() == ProgConst.LIST_FILM_AUDIO);
+            rbFilmAudio.setSelected(blackData.getList() == ProgConst.LIST_ALL);
             rbFilm.setSelected(blackData.getList() == ProgConst.LIST_FILM);
             rbAudio.setSelected(blackData.getList() == ProgConst.LIST_AUDIO);
             toggleGroupList.selectedToggleProperty().addListener(changeListener);

@@ -73,7 +73,7 @@ public class PanelFilterGrid {
     }
 
     private void bind() {
-        rbFilmAudio.setSelected(blackListFilterBlackList.getList() == ProgConst.LIST_FILM_AUDIO);
+        rbFilmAudio.setSelected(blackListFilterBlackList.getList() == ProgConst.LIST_ALL);
         rbFilm.setSelected(blackListFilterBlackList.getList() == ProgConst.LIST_FILM);
         rbAudio.setSelected(blackListFilterBlackList.getList() == ProgConst.LIST_AUDIO);
 
@@ -94,7 +94,7 @@ public class PanelFilterGrid {
 
     public void close() {
         if (rbFilmAudio.isSelected()) {
-            blackListFilterBlackList.setList(ProgConst.LIST_FILM_AUDIO);
+            blackListFilterBlackList.setList(ProgConst.LIST_ALL);
         } else if (rbFilm.isSelected()) {
             blackListFilterBlackList.setList(ProgConst.LIST_FILM);
         } else {

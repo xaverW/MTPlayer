@@ -60,7 +60,7 @@ public class AboTableContextMenu {
         final MenuItem miChange = new MenuItem("Abos ändern");
         miChange.setOnAction(a -> AboListFactory.editAbo());
         final MenuItem miNew = new MenuItem("neues Abo anlegen");
-        miNew.setOnAction(a -> AboListFactory.addNewAbo(ProgConst.LIST_FILM_AUDIO, "Neu", "", "", ""));
+        miNew.setOnAction(a -> AboListFactory.addNewAbo(ProgConst.LIST_ALL, "Neu", "", "", ""));
 
         final MenuItem miUndo = new MenuItem("Gelöschte wieder anlegen");
         miUndo.setOnAction(a -> progData.aboList.undoAbos());

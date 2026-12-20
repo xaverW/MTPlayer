@@ -200,7 +200,7 @@ public class StartDownloadFactory {
             download.getDownloadSize().setActuallySize(0);
         }
 
-        if (download.getType().equals(DownloadConstants.TYPE_DOWNLOAD)) {
+        if (download.isTypeDirect()) {
             // nur dann stimmt der Progress
             final double progress = download.getProgress();
             if (progress > DownloadConstants.PROGRESS_NOT_STARTED && progress < DownloadConstants.PROGRESS_NEARLY_FINISHED) {

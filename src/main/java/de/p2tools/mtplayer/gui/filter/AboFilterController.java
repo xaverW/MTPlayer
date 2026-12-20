@@ -166,7 +166,7 @@ public class AboFilterController extends FilterController {
     private void initFilter() {
         rbAll.selectedProperty().addListener((u, o, n) -> {
             if (rbAll.isSelected())
-                ProgConfig.FILTER_ABO_LIST.set(ProgConst.LIST_FILM_AUDIO);
+                ProgConfig.FILTER_ABO_LIST.set(ProgConst.LIST_ALL);
         });
         rbFilm.selectedProperty().addListener((u, o, n) -> {
             if (rbFilm.isSelected())
@@ -177,12 +177,12 @@ public class AboFilterController extends FilterController {
                 ProgConfig.FILTER_ABO_LIST.set(ProgConst.LIST_AUDIO);
         });
         ProgConfig.FILTER_ABO_LIST.addListener((u, o, n) -> {
-            rbAll.setSelected(ProgConfig.FILTER_ABO_LIST.get() == ProgConst.LIST_FILM_AUDIO);
+            rbAll.setSelected(ProgConfig.FILTER_ABO_LIST.get() == ProgConst.LIST_ALL);
             rbFilm.setSelected(ProgConfig.FILTER_ABO_LIST.get() == ProgConst.LIST_FILM);
             rbAudio.setSelected(ProgConfig.FILTER_ABO_LIST.get() == ProgConst.LIST_AUDIO);
         });
 
-        rbAll.setSelected(ProgConfig.FILTER_ABO_LIST.get() == ProgConst.LIST_FILM_AUDIO);
+        rbAll.setSelected(ProgConfig.FILTER_ABO_LIST.get() == ProgConst.LIST_ALL);
         rbFilm.setSelected(ProgConfig.FILTER_ABO_LIST.get() == ProgConst.LIST_FILM);
         rbAudio.setSelected(ProgConfig.FILTER_ABO_LIST.get() == ProgConst.LIST_AUDIO);
 
@@ -214,7 +214,7 @@ public class AboFilterController extends FilterController {
         ProgConfig.FILTER_ABO_DESCRIPTION.set("");
         ProgConfig.FILTER_ABO_CHANNEL.setValue("");
         ProgConfig.FILTER_ABO_TYPE.set("");
-        ProgConfig.FILTER_ABO_LIST.set(ProgConst.LIST_FILM_AUDIO);
+        ProgConfig.FILTER_ABO_LIST.set(ProgConst.LIST_ALL);
         ProgConfig.FILTER_ABO_LAST_ABO.set(LAST_ABO_MIN);
         ProgConfig.FILTER_ABO_ONLY_MARK.set(false);
     }

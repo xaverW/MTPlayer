@@ -188,8 +188,9 @@ public class TableDownload extends PTable<DownloadData> {
         geoColumn.setCellFactory(new P2CellCheckBox().cellFactory);
         geoColumn.getStyleClass().add("alignCenter");
 
-        final TableColumn<DownloadData, String> artColumn = new TableColumn<>("Art");
-        artColumn.setCellValueFactory(new PropertyValueFactory<>("type"));
+        final TableColumn<DownloadData, Boolean> artColumn = new TableColumn<>("Art");
+        artColumn.setCellValueFactory(new PropertyValueFactory<>("typeDirect"));
+        TableDownloadFactory.columnFactoryType(artColumn);
         artColumn.getStyleClass().add("alignCenterLeft");
 
         final TableColumn<DownloadData, String> srcColumn = new TableColumn<>("Quelle");
@@ -230,7 +231,7 @@ public class TableDownload extends PTable<DownloadData> {
                 aboColumn, buttonColumn, senderColumn, themeColumn, titleColumn,
                 progressColumn, remainingColumn, speedColumn, startTimeColumn, sizeColumn,
                 datumColumn, timeColumn, durationColumn,
-                hdColumn, utColumn, geoColumn, artColumn, srcColumn, /*placedBackColumn,*/
+                hdColumn, utColumn, geoColumn, srcColumn, artColumn, /*placedBackColumn,*/
                 programColumn, setColumn, fileNameColumn, pathColumn, urlColumn);
 
         ProgData.getInstance().pEventHandler.addListener(new P2Listener(P2Events.EVENT_TIMER_SECOND) {
