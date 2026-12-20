@@ -256,12 +256,12 @@ public class AudioMenu {
                 PShortKeyFactory.SHORT_CUT_LEER + PShortcut.SHORTCUT_ADD_BLACKLIST.getActShortcut());
         miBlack.setOnAction(event -> BlacklistFactory.addBlackFilm(BlacklistFactory.BLACK_SRC.AUDIO));
 
-        final MenuItem miBlackChannelTheme = new MenuItem("Sender/Thema direkt in die Blacklist einfügen" +
+        final MenuItem miBlackChannelTheme = new MenuItem("Markierte Sender/Themen direkt in die Blacklist einfügen" +
                 PShortKeyFactory.SHORT_CUT_LEER + PShortcut.SHORTCUT_ADD_BLACKLIST_CHANNEL_THEME.getActShortcut());
         miBlackChannelTheme.setOnAction(event -> {
             BlacklistFactory.addBlackChannelThemeFilm(BlacklistFactory.BLACK_SRC.AUDIO, true);
         });
-        final MenuItem miBlackTheme = new MenuItem("Thema direkt in die Blacklist einfügen" +
+        final MenuItem miBlackTheme = new MenuItem("Markierte Themen direkt in die Blacklist einfügen" +
                 PShortKeyFactory.SHORT_CUT_LEER + PShortcut.SHORTCUT_ADD_BLACKLIST_THEME.getActShortcut());
         miBlackTheme.setOnAction(event -> {
             BlacklistFactory.addBlackChannelThemeFilm(BlacklistFactory.BLACK_SRC.AUDIO, false);
