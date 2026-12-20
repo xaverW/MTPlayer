@@ -115,6 +115,12 @@ public class PShortKeyFactory {
         rn = MTPlayerFactory::addBlacklistTheme;
         scene.getAccelerators().put(kc, rn);
 
+        // Blacklist, Channel/Thema
+        pShortcut = PShortcut.SHORTCUT_ADD_BLACKLIST_CHANNEL_THEME;
+        kc = KeyCodeCombination.keyCombination(pShortcut.getActShortcut());
+        rn = MTPlayerFactory::addBlacklistChannelTheme;
+        scene.getAccelerators().put(kc, rn);
+
         // Blacklist-Einstellungen anzeigen
         pShortcut = PShortcut.SHORTCUT_SHOW_BLACKLIST;
         kc = KeyCodeCombination.keyCombination(pShortcut.getActShortcut());

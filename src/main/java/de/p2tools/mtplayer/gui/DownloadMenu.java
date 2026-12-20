@@ -311,17 +311,21 @@ public class DownloadMenu {
                 PShortKeyFactory.SHORT_CUT_LEER + PShortcut.SHORTCUT_ADD_BLACKLIST.getActShortcut());
         miBlack.setOnAction(event -> BlacklistFactory.addBlackFilm(BlacklistFactory.BLACK_SRC.DOWNLOAD));
 
-        final MenuItem miBlackSenderTheme = new MenuItem("Sender und Thema direkt in die Blacklist einfügen");
-        miBlackSenderTheme.setOnAction(event -> BlacklistFactory.addBlackSenderThemeDownload());
 
+        final MenuItem miBlackChannelTheme = new MenuItem("Sender/Thema direkt in die Blacklist einfügen" +
+                PShortKeyFactory.SHORT_CUT_LEER + PShortcut.SHORTCUT_ADD_BLACKLIST_CHANNEL_THEME.getActShortcut());
+        miBlackChannelTheme.setOnAction(event -> {
+            BlacklistFactory.addBlackChannelThemeTitleDownload(true, false);
+        });
         final MenuItem miBlackTheme = new MenuItem("Thema direkt in die Blacklist einfügen" +
                 PShortKeyFactory.SHORT_CUT_LEER + PShortcut.SHORTCUT_ADD_BLACKLIST_THEME.getActShortcut());
-        miBlackTheme.setOnAction(event -> BlacklistFactory.addBlackThemeDownload());
-
+        miBlackTheme.setOnAction(event -> {
+            BlacklistFactory.addBlackChannelThemeTitleDownload(false, false);
+        });
         final MenuItem miBlackTitle = new MenuItem("Titel direkt in die Blacklist einfügen");
-        miBlackTitle.setOnAction(event -> BlacklistFactory.addBlackTitleDownload());
+        miBlackTitle.setOnAction(event -> BlacklistFactory.addBlackChannelThemeTitleDownload(false, true));
 
-        submenuBlacklist.getItems().addAll(miBlack, miBlackSenderTheme, miBlackTheme, miBlackTitle);
+        submenuBlacklist.getItems().addAll(miBlack, miBlackChannelTheme, miBlackTheme, miBlackTitle);
         mb.getItems().addAll(submenuBlacklist);
     }
 }

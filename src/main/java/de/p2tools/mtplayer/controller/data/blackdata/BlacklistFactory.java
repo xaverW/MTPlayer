@@ -99,55 +99,95 @@ public class BlacklistFactory {
         new Thread(() -> BlacklistFilterFactory.markFilmsIfBlack(true)).start();
     }
 
-    public static void addBlackThemeFilm(BLACK_SRC blackSRC) {
+    public static void addBlackChannelThemeFilm(BLACK_SRC blackSRC, boolean channel) {
         // aus dem Menü: mit markiertem Film ein Black erstellen
-        // Dialog anzeigen
+//        if (blackSRC.equals(BLACK_SRC.FILM)) {
+//            final Optional<FilmDataMTP> filmSelection = ProgData.getInstance().filmGuiController.getSel(true, true);
+//            if (filmSelection.isEmpty()) {
+//                return;
+//            }
+//            addBlack(ProgConst.LIST_FILM, "", filmSelection.get().getTheme(), "");
+//        } else if (blackSRC.equals(BLACK_SRC.AUDIO)) {
+//            final Optional<FilmDataMTP> filmSelection = ProgData.getInstance().audioGuiController.getSel(true, true);
+//            if (filmSelection.isEmpty()) {
+//                return;
+//            }
+//            addBlack(ProgConst.LIST_AUDIO, "", filmSelection.get().getTheme(), "");
+//        }
+
+        List<BlackData> bList = new ArrayList<>();
         if (blackSRC.equals(BLACK_SRC.FILM)) {
-            final Optional<FilmDataMTP> filmSelection = ProgData.getInstance().filmGuiController.getSel(true, true);
-            if (filmSelection.isEmpty()) {
+            final List<FilmDataMTP> list = ProgData.getInstance().filmGuiController.getSelList(true);
+            if (list.isEmpty()) {
                 return;
             }
-            addBlack(ProgConst.LIST_FILM, "", filmSelection.get().getTheme(), "");
+            list.forEach(f -> {
+                BlackData blackData = new BlackData(ProgConst.LIST_FILM, channel ? f.getChannel() : "", f.getTheme(), "", "");
+                bList.add(blackData);
+            });
+
         } else if (blackSRC.equals(BLACK_SRC.AUDIO)) {
-            final Optional<FilmDataMTP> filmSelection = ProgData.getInstance().audioGuiController.getSel(true, true);
-            if (filmSelection.isEmpty()) {
+            final List<FilmDataMTP> list = ProgData.getInstance().audioGuiController.getSelList(true);
+            if (list.isEmpty()) {
                 return;
             }
-            addBlack(ProgConst.LIST_AUDIO, "", filmSelection.get().getTheme(), "");
+            list.forEach(f -> {
+                BlackData blackData = new BlackData(ProgConst.LIST_AUDIO, channel ? f.getChannel() : "", f.getTheme(), "", "");
+                bList.add(blackData);
+            });
+        }
+
+        if (!bList.isEmpty()) {
+            addBlack(bList);
         }
     }
 
-    public static void addBlackTitleDownload() {
+//    public static void addBlackTitleDownload() {
+//        // aus dem Menü: mit markiertem Film ein Black erstellen
+//        // Dialog anzeigen
+//        final Optional<DownloadData> downloadData = ProgData.getInstance().downloadGuiController.getSel(true);
+//        if (downloadData.isEmpty()) {
+//            return;
+//        }
+//
+//        addBlack(ProgConst.LIST_ALL, "", "", downloadData.get().getTitle());
+//    }
+
+    public static void addBlackChannelThemeTitleDownload(boolean channel, boolean title) {
         // aus dem Menü: mit markiertem Film ein Black erstellen
         // Dialog anzeigen
-        final Optional<DownloadData> downloadData = ProgData.getInstance().downloadGuiController.getSel(true);
-        if (downloadData.isEmpty()) {
+        List<BlackData> bList = new ArrayList<>();
+        final List<DownloadData> list = ProgData.getInstance().downloadGuiController.getSelList();
+        if (list.isEmpty()) {
             return;
         }
+        list.forEach(downloadData -> {
+            BlackData blackData = new BlackData(ProgConst.LIST_ALL,
+                    channel ? downloadData.getChannel() : "",
+                    title ? "" : downloadData.getTheme(),
+                    title ? downloadData.getTitle() : "", "");
+            bList.add(blackData);
+        });
 
-        addBlack(ProgConst.LIST_ALL, "", "", downloadData.get().getTitle());
+        if (!bList.isEmpty()) {
+            addBlack(bList);
+        }
     }
 
-    public static void addBlackSenderThemeDownload() {
-        // aus dem Menü: mit markiertem Film ein Black erstellen
-        // Dialog anzeigen
-        final Optional<DownloadData> downloadData = ProgData.getInstance().downloadGuiController.getSel(true);
-        if (downloadData.isEmpty()) {
-            return;
-        }
+//    public static void addBlackThemeDownload() {
+//        // aus dem Menü: mit markiertem Film ein Black erstellen
+//        // Dialog anzeigen
+//        final Optional<DownloadData> downloadData = ProgData.getInstance().downloadGuiController.getSel(true);
+//        if (downloadData.isEmpty()) {
+//            return;
+//        }
+//
+//        addBlack(ProgConst.LIST_ALL, "", downloadData.get().getTheme(), "");
+//    }
 
-        addBlack(ProgConst.LIST_ALL, downloadData.get().getChannel(), downloadData.get().getTheme(), "");
-    }
-
-    public static void addBlackThemeDownload() {
-        // aus dem Menü: mit markiertem Film ein Black erstellen
-        // Dialog anzeigen
-        final Optional<DownloadData> downloadData = ProgData.getInstance().downloadGuiController.getSel(true);
-        if (downloadData.isEmpty()) {
-            return;
-        }
-
-        addBlack(ProgConst.LIST_ALL, "", downloadData.get().getTheme(), "");
+    public static void addBlack(List<BlackData> blackList) {
+        ProgData.getInstance().blackList.addAll(blackList);
+        new Thread(() -> BlacklistFilterFactory.markFilmsIfBlack(true)).start();
     }
 
     public static void addBlack(int list, String sender, String theme, String titel) {

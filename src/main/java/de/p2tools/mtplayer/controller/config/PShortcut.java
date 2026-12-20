@@ -84,6 +84,12 @@ public class PShortcut {
                     "Einen neuen Eintrag mit dem exakten Thema in der Blacklist erstellen, " +
                             "der markierte Film dient dabei Vorlage.");
 
+    public static final P2ShortcutKey SHORTCUT_ADD_BLACKLIST_CHANNEL_THEME =
+            new P2ShortcutKey(ProgConfig.SHORTCUT_ADD_BLACKLIST_CHANNEL_THEME, ProgConfig.SHORTCUT_ADD_BLACKLIST_CHANNEL_THEME_INIT,
+                    "Sender und Thema direkt in die Blacklist einfügen",
+                    "Einen neuen Eintrag mit dem Sender und exaktem Thema in der Blacklist erstellen, " +
+                            "der markierte Film dient dabei Vorlage.");
+
     public static final P2ShortcutKey SHORTCUT_SHOW_BLACKLIST =
             new P2ShortcutKey(ProgConfig.SHORTCUT_SHOW_BLACKLIST, ProgConfig.SHORTCUT_SHOW_BLACKLIST_INIT,
                     "Einstellungen zur Blacklist anzeigen",

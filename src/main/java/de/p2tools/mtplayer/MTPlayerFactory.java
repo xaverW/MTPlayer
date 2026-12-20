@@ -195,11 +195,21 @@ public class MTPlayerFactory {
 
     public static void addBlacklistTheme() {
         if (MTPlayerController.TAB_FILM_ON.get()) {
-            BlacklistFactory.addBlackThemeFilm(BlacklistFactory.BLACK_SRC.FILM);
+            BlacklistFactory.addBlackChannelThemeFilm(BlacklistFactory.BLACK_SRC.FILM, false);
         } else if (MTPlayerController.TAB_AUDIO_ON.get()) {
-            BlacklistFactory.addBlackThemeFilm(BlacklistFactory.BLACK_SRC.AUDIO);
+            BlacklistFactory.addBlackChannelThemeFilm(BlacklistFactory.BLACK_SRC.AUDIO, false);
         } else if (MTPlayerController.TAB_DOWNLOAD_ON.get()) {
-            BlacklistFactory.addBlackThemeDownload();
+            BlacklistFactory.addBlackChannelThemeTitleDownload(false, false);
+        }
+    }
+
+    public static void addBlacklistChannelTheme() {
+        if (MTPlayerController.TAB_FILM_ON.get()) {
+            BlacklistFactory.addBlackChannelThemeFilm(BlacklistFactory.BLACK_SRC.FILM, true);
+        } else if (MTPlayerController.TAB_AUDIO_ON.get()) {
+            BlacklistFactory.addBlackChannelThemeFilm(BlacklistFactory.BLACK_SRC.AUDIO, true);
+        } else if (MTPlayerController.TAB_DOWNLOAD_ON.get()) {
+            BlacklistFactory.addBlackChannelThemeTitleDownload(true, false);
         }
     }
 
