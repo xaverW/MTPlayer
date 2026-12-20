@@ -253,11 +253,13 @@ public class AboGuiController extends AnchorPane {
         ProgConfig.FILTER_ABO_LIST.addListener((observable, oldValue, newValue) -> setFilter());
         ProgConfig.FILTER_ABO_LAST_ABO.addListener((observable, oldValue, newValue) -> setFilter());
         ProgConfig.FILTER_ABO_ONLY_MARK.addListener((observable, oldValue, newValue) -> setFilter());
+        ProgConfig.FILTER_ABO_NO_FILM.addListener((observable, oldValue, newValue) -> setFilter());
     }
 
     private void setFilter() {
         final String sender = ProgConfig.FILTER_ABO_CHANNEL.getValueSafe();
         final String type = ProgConfig.FILTER_ABO_TYPE.getValueSafe();
+        final boolean noFilm = ProgConfig.FILTER_ABO_NO_FILM.get();
         final String name = ProgConfig.FILTER_ABO_NAME.getValueSafe().trim();
         final String searchText = ProgConfig.FILTER_ABO_SEARCH_TEXT.getValueSafe().trim();
         final String description = ProgConfig.FILTER_ABO_DESCRIPTION.get().trim();
@@ -278,6 +280,9 @@ public class AboGuiController extends AnchorPane {
         if (!type.isEmpty()) {
             predicate = predicate.and(aboData -> type.equals(AboConstants.ABO_ON) && aboData.isActive() ||
                     type.equals(AboConstants.ABO_OFF) && !aboData.isActive());
+        }
+        if (noFilm) {
+            predicate = predicate.and(aboData -> aboData.getHit() == 0);
         }
         if (!name.isEmpty()) {
             Filter filter = new Filter(name, true);

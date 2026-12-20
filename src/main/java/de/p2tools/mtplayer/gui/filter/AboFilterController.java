@@ -52,6 +52,7 @@ public class AboFilterController extends FilterController {
     private final Slider slider = new Slider();
     private final Label lblTimeRangeValue = new Label();
     private final CheckBox chkOld = new CheckBox("Nur markieren");
+    private final CheckBox chkNoFilm = new CheckBox("Kein Film in der Liste");
     private final ProgData progData;
 
     public AboFilterController() {
@@ -80,13 +81,17 @@ public class AboFilterController extends FilterController {
         filterControllerSort.managedProperty().bind(filterControllerSort.visibleProperty());
 
         // Filme/Audios
-        vBoxFilter.getChildren().add(P2GuiTools.getDistanceV(10));
+        vBoxFilter.getChildren().add(P2GuiTools.getDistanceV(5));
         VBox vBoxRadio = new VBox(2);
         Label lblRadio = new Label("Abos für Liste");
         HBox hBoxRadio = new HBox(P2LibConst.SPACING_HBOX);
         hBoxRadio.getChildren().addAll(rbAll, rbFilm, rbAudio);
         vBoxRadio.getChildren().addAll(lblRadio, hBoxRadio);
         vBoxFilter.getChildren().addAll(vBoxRadio);
+
+        // Last NoFilm
+        vBoxFilter.getChildren().add(P2GuiTools.getDistanceV(10));
+        vBoxFilter.getChildren().addAll(chkNoFilm);
 
         // Last Abo
         vBoxFilter.getChildren().add(P2GuiTools.getDistanceV(10));
@@ -206,6 +211,8 @@ public class AboFilterController extends FilterController {
 
         slider.valueProperty().bindBidirectional(ProgConfig.FILTER_ABO_LAST_ABO);
         chkOld.selectedProperty().bindBidirectional(ProgConfig.FILTER_ABO_ONLY_MARK);
+
+        chkNoFilm.selectedProperty().bindBidirectional(ProgConfig.FILTER_ABO_NO_FILM);
     }
 
     private void clearFilter() {
@@ -217,5 +224,6 @@ public class AboFilterController extends FilterController {
         ProgConfig.FILTER_ABO_LIST.set(ProgConst.LIST_ALL);
         ProgConfig.FILTER_ABO_LAST_ABO.set(LAST_ABO_MIN);
         ProgConfig.FILTER_ABO_ONLY_MARK.set(false);
+        ProgConfig.FILTER_ABO_NO_FILM.set(false);
     }
 }
