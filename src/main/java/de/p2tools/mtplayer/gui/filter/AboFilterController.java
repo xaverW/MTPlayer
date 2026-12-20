@@ -19,7 +19,6 @@ package de.p2tools.mtplayer.gui.filter;
 import de.p2tools.mtplayer.controller.config.ProgConfig;
 import de.p2tools.mtplayer.controller.config.ProgConst;
 import de.p2tools.mtplayer.controller.config.ProgData;
-import de.p2tools.mtplayer.controller.data.abo.AboConstants;
 import de.p2tools.mtplayer.controller.worker.ThemeListFactory;
 import de.p2tools.mtplayer.gui.filter.helper.PCboString;
 import de.p2tools.mtplayer.gui.tools.HelpText;
@@ -42,17 +41,22 @@ public class AboFilterController extends FilterController {
     public static final int LAST_ABO_MAX = 300;
 
     private P2CboCheckBoxListString mbChannel;
-    private final ComboBox<String> cboState = new ComboBox<>(); // Abo ein-/ausgeschaltet
+    //    private final ComboBox<String> cboState = new ComboBox<>(); // Abo ein-/ausgeschaltet
     private PCboString cboName;
     private PCboString cboSearchText;
     private PCboString cboDescription;
-    private final RadioButton rbAll = new RadioButton("Alle");
-    private final RadioButton rbFilm = new RadioButton("Nur Filme");
-    private final RadioButton rbAudio = new RadioButton("Nur Audios");
     private final Slider slider = new Slider();
     private final Label lblTimeRangeValue = new Label();
     private final CheckBox chkOld = new CheckBox("Nur markieren");
     private final CheckBox chkNoFilm = new CheckBox("Kein Film in der Liste");
+    private final RadioButton rbAll = new RadioButton("Alle");
+    private final RadioButton rbFilm = new RadioButton("Filme");
+    private final RadioButton rbAudio = new RadioButton("Audios");
+    private final RadioButton rbStateAll = new RadioButton("Alle");
+    private final RadioButton rbStateOn = new RadioButton("Ein");
+    private final RadioButton rbStateOff = new RadioButton("Aus");
+
+
     private final ProgData progData;
 
     public AboFilterController() {
@@ -65,11 +69,16 @@ public class AboFilterController extends FilterController {
         rbFilm.setToggleGroup(tg);
         rbAudio.setToggleGroup(tg);
 
+        ToggleGroup tgActive = new ToggleGroup();
+        rbStateAll.setToggleGroup(tgActive);
+        rbStateOn.setToggleGroup(tgActive);
+        rbStateOff.setToggleGroup(tgActive);
+
         initLastAboFilter();
         initFilter();
 
         addCont("Abos für Sender", mbChannel, vBoxFilter);
-        addCont("Status", cboState, vBoxFilter);
+//        addCont("Status", cboState, vBoxFilter);
         addCont("Name", cboName, vBoxFilter);
         addCont("Filtertext", cboSearchText, vBoxFilter);
         addCont("Beschreibung", cboDescription, vBoxFilter);
@@ -79,6 +88,15 @@ public class AboFilterController extends FilterController {
         vBoxFilter.getChildren().addAll(/*P2GuiTools.getDistanceV(10),*/ filterControllerSort);
         filterControllerSort.visibleProperty().bind(ProgConfig.SYSTEM_SORT_ABO_TABLE);
         filterControllerSort.managedProperty().bind(filterControllerSort.visibleProperty());
+
+        // State
+        vBoxFilter.getChildren().add(P2GuiTools.getDistanceV(5));
+        VBox vBoxState = new VBox(2);
+        Label lblState = new Label("Status");
+        HBox hBoxState = new HBox(P2LibConst.SPACING_HBOX);
+        hBoxState.getChildren().addAll(rbStateAll, rbStateOn, rbStateOff);
+        vBoxState.getChildren().addAll(lblState, hBoxState);
+        vBoxFilter.getChildren().addAll(vBoxState);
 
         // Filme/Audios
         vBoxFilter.getChildren().add(P2GuiTools.getDistanceV(5));
@@ -191,11 +209,35 @@ public class AboFilterController extends FilterController {
         rbFilm.setSelected(ProgConfig.FILTER_ABO_LIST.get() == ProgConst.LIST_FILM);
         rbAudio.setSelected(ProgConfig.FILTER_ABO_LIST.get() == ProgConst.LIST_AUDIO);
 
+
+        rbStateAll.selectedProperty().addListener((u, o, n) -> {
+            if (rbStateAll.isSelected())
+                ProgConfig.FILTER_ABO_STATE.set(ProgConst.STATE_ALL);
+        });
+        rbStateOn.selectedProperty().addListener((u, o, n) -> {
+            if (rbStateOn.isSelected())
+                ProgConfig.FILTER_ABO_STATE.set(ProgConst.STATE_ON);
+        });
+        rbStateOff.selectedProperty().addListener((u, o, n) -> {
+            if (rbStateOff.isSelected())
+                ProgConfig.FILTER_ABO_STATE.set(ProgConst.STATE_OFF);
+        });
+        ProgConfig.FILTER_ABO_STATE.addListener((u, o, n) -> {
+            rbStateAll.setSelected(ProgConfig.FILTER_ABO_STATE.get() == ProgConst.STATE_ALL);
+            rbStateOn.setSelected(ProgConfig.FILTER_ABO_STATE.get() == ProgConst.STATE_ON);
+            rbStateOff.setSelected(ProgConfig.FILTER_ABO_STATE.get() == ProgConst.STATE_OFF);
+        });
+
+        rbStateAll.setSelected(ProgConfig.FILTER_ABO_STATE.get() == ProgConst.STATE_ALL);
+        rbStateOn.setSelected(ProgConfig.FILTER_ABO_STATE.get() == ProgConst.STATE_ON);
+        rbStateOff.setSelected(ProgConfig.FILTER_ABO_STATE.get() == ProgConst.STATE_OFF);
+
+
         mbChannel = new P2CboCheckBoxListString(ProgConfig.FILTER_ABO_CHANNEL,
                 ThemeListFactory.channelsForAbosList);
 
-        cboState.getItems().addAll(AboConstants.ALL, AboConstants.ABO_ON, AboConstants.ABO_OFF);
-        cboState.valueProperty().bindBidirectional(ProgConfig.FILTER_ABO_TYPE);
+//        cboState.getItems().addAll(AboConstants.ALL, AboConstants.ABO_ON, AboConstants.ABO_OFF);
+//        cboState.valueProperty().bindBidirectional(ProgConfig.FILTER_ABO_TYPE);
 
         cboName = new PCboString(progData.stringFilterLists.getFilterListAboName(),
                 ProgConfig.FILTER_ABO_NAME);
@@ -222,6 +264,7 @@ public class AboFilterController extends FilterController {
         ProgConfig.FILTER_ABO_CHANNEL.setValue("");
         ProgConfig.FILTER_ABO_TYPE.set("");
         ProgConfig.FILTER_ABO_LIST.set(ProgConst.LIST_ALL);
+        ProgConfig.FILTER_ABO_STATE.set(ProgConst.STATE_ALL);
         ProgConfig.FILTER_ABO_LAST_ABO.set(LAST_ABO_MIN);
         ProgConfig.FILTER_ABO_ONLY_MARK.set(false);
         ProgConfig.FILTER_ABO_NO_FILM.set(false);

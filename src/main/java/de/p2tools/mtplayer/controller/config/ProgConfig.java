@@ -464,6 +464,7 @@ public class ProgConfig extends P2DataProgConfig {
     public static StringProperty FILTER_ABO_DESCRIPTION = addStrProp("filter-abo-description");
     public static StringProperty FILTER_ABO_TYPE = addStrProp("filter-abo-type");
     public static IntegerProperty FILTER_ABO_LIST = addIntProp("filter-abo-list", ProgConst.LIST_ALL);
+    public static IntegerProperty FILTER_ABO_STATE = addIntProp("filter-abo-state", ProgConst.STATE_ALL);
     public static DoubleProperty FILTER_ABO_LAST_ABO = addDoubleProp("filter-abo-last-Abo", 0);
     public static BooleanProperty FILTER_ABO_ONLY_MARK = addBoolProp("filter-abo-only-mark", false);
     public static BooleanProperty FILTER_ABO_NO_FILM = addBoolProp("filter-abo-no-film", false);

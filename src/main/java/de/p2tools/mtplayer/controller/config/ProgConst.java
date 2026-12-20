@@ -61,6 +61,10 @@ public class ProgConst {
     public static final int LIST_FILM = 1;
     public static final int LIST_AUDIO = 2;
 
+    public static final int STATE_ALL = 0;
+    public static final int STATE_ON = 1;
+    public static final int STATE_OFF = 2;
+
     public static final int TYPE_ALL = 0;
     public static final int TYPE_DIRECT = 1;
     public static final int TYPE_PROGRAM = 2;

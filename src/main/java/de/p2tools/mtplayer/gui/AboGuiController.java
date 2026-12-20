@@ -251,6 +251,7 @@ public class AboGuiController extends AnchorPane {
         ProgConfig.FILTER_ABO_SEARCH_TEXT.addListener((observable, oldValue, newValue) -> setFilter());
         ProgConfig.FILTER_ABO_DESCRIPTION.addListener((observable, oldValue, newValue) -> setFilter());
         ProgConfig.FILTER_ABO_LIST.addListener((observable, oldValue, newValue) -> setFilter());
+        ProgConfig.FILTER_ABO_STATE.addListener((observable, oldValue, newValue) -> setFilter());
         ProgConfig.FILTER_ABO_LAST_ABO.addListener((observable, oldValue, newValue) -> setFilter());
         ProgConfig.FILTER_ABO_ONLY_MARK.addListener((observable, oldValue, newValue) -> setFilter());
         ProgConfig.FILTER_ABO_NO_FILM.addListener((observable, oldValue, newValue) -> setFilter());
@@ -264,13 +265,20 @@ public class AboGuiController extends AnchorPane {
         final String searchText = ProgConfig.FILTER_ABO_SEARCH_TEXT.getValueSafe().trim();
         final String description = ProgConfig.FILTER_ABO_DESCRIPTION.get().trim();
         final int list = ProgConfig.FILTER_ABO_LIST.get();
+        final int state = ProgConfig.FILTER_ABO_STATE.get();
         final double lastAbo = ProgConfig.FILTER_ABO_LAST_ABO.get();
 
         progData.aboList.forEach(a -> a.setMarkOld(false));
 
         Predicate<AboData> predicate = aboData -> true;
         if (list != ProgConst.LIST_ALL) {
-            predicate = predicate.and(aboData -> aboData.getList() == list);
+            predicate = predicate.and(aboData -> aboData.getList() == ProgConst.LIST_ALL ||
+                    aboData.getList() == list);
+        }
+
+        if (state != ProgConst.STATE_ALL) {
+            predicate = predicate.and(aboData -> state == ProgConst.STATE_ON && aboData.isActive() ||
+                    state == ProgConst.STATE_OFF && !aboData.isActive());
         }
 
         if (!sender.isEmpty()) {
@@ -282,7 +290,7 @@ public class AboGuiController extends AnchorPane {
                     type.equals(AboConstants.ABO_OFF) && !aboData.isActive());
         }
         if (noFilm) {
-            predicate = predicate.and(aboData -> aboData.getHit() == 0);
+            predicate = predicate.and(aboData -> aboData.getHit() == 0 && aboData.isActive());
         }
         if (!name.isEmpty()) {
             Filter filter = new Filter(name, true);
