@@ -44,14 +44,6 @@ public class WhatsNewList extends ArrayList<WhatsNewInfo> {
                         Programm angezeigt.""", 60);
         add(whatsNewInfo);
 
-        whatsNewInfo = new WhatsNewInfo(LocalDate.of(2026, 11, 14),
-                "/de/p2tools/mtplayer/res/whatsnew/whatsNew_search_arte.png",
-                "Live-Suche bei ARTE",
-                """
-                        In der Live-Suche ist jetzt auch der Sender ARTE enthalten.
-                        Damit kann dann nach Suchbegriffen und mit der URL einer
-                        Sendung gesucht werden.""", 70);
-        add(whatsNewInfo);
         whatsNewInfo = new WhatsNewInfo(LocalDate.of(2026, 11, 26),
                 "/de/p2tools/mtplayer/res/whatsnew/whatsNew_sortTable.png",
                 "Spalte Titel blockweise sortieren",
@@ -68,6 +60,15 @@ public class WhatsNewList extends ArrayList<WhatsNewInfo> {
                         Es gibt dann im Filterpanel links neben der Tabelle ein neues
                         Auswahlfeld mit den erstellten Sortier-Einstellungen.
                         """, 220);
+        add(whatsNewInfo);
+
+        whatsNewInfo = new WhatsNewInfo(LocalDate.of(2026, 11, 21),
+                "/de/p2tools/mtplayer/res/whatsnew/whatsNew_search_arte_audio.png",
+                "Live-Suche bei ARTE und Audios",
+                """
+                        Die Live-Suche wurde um den Sender ARTE und die Audios
+                        erweitert. Damit kann dann nach Suchbegriffen und 
+                        mit der URL einer Sendung gesucht werden.""", 90);
         add(whatsNewInfo);
     }
 }
